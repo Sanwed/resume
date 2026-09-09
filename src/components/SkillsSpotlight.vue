@@ -54,6 +54,7 @@ function navigate(event: KeyboardEvent, groupIndex: number, index: number) {
           />
         </div>
         <h3>{{ group.title }}</h3>
+        <p>{{ group.description }}</p>
         <ul :aria-label="group.title" :aria-describedby="hintId">
           <li
             v-for="(skill, index) in group.skills"

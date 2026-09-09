@@ -89,7 +89,8 @@ export const resume: Resume = {
   name: 'Your Name',
   initials: 'YN',
   role: 'Frontend Developer',
-  tagline: 'I build fast, accessible web apps with Vue and TypeScript.',
+  tagline:
+    'I build websites and web apps with Vue and TypeScript. I care about clear layouts, fast pages, and the small details that make a product easy to use.',
   location: '[City, Country]',
   timezone: '[Time zone]',
   availability: 'Open to opportunities',
@@ -101,7 +102,7 @@ export const resume: Resume = {
     { label: 'LinkedIn', url: null, icon: 'linkedin' },
   ],
   summary:
-    'I turn Figma designs into responsive interfaces, connect APIs, and build reusable components. I work closely with designers and backend developers, with a focus on accessibility, performance, and reliable releases.',
+    'Most of my work sits between design and development: turning Figma files into working screens, connecting APIs, and making sure the result works on a small phone as well as a big monitor. I like asking questions early, keeping components simple, and leaving the code a little easier for the next person to understand.',
   highlights: [
     {
       value: '[X]+',
@@ -122,11 +123,11 @@ export const resume: Resume = {
       type: 'Full-time',
       current: true,
       description:
-        'Owned the frontend of a reporting product: dashboards, account settings, and a shared component library.',
+        'Worked on a reporting product that helps small teams keep track of sales and customer activity. Owned the frontend for dashboards, account settings, and the shared component library.',
       achievements: [
-        'Built reporting tables with saved filters and shareable views.',
-        'Made forms and dialogs keyboard accessible and reusable.',
-        'Added component tests for billing and account settings.',
+        'Rebuilt the reporting tables with saved filters, shareable URLs, and clear loading and error states.',
+        'Made forms and dialogs work with a keyboard, then documented the patterns so the team could reuse them.',
+        'Added component tests around billing and account settings to catch regressions before a release.',
       ],
       technologies: ['Vue.js', 'TypeScript', 'Nuxt', 'Vitest'],
     },
@@ -139,11 +140,11 @@ export const resume: Resume = {
       location: '[Location]',
       type: 'Full-time',
       description:
-        'Built an online store with a designer and two backend developers, from layout to release.',
+        'Built customer-facing pages for an online shop, working with a designer and two backend developers. Took features from the first layout through testing and release.',
       achievements: [
-        'Kept product filters intact when shoppers returned to results.',
-        'Reduced downloads with smaller bundles and responsive images.',
-        'Clarified checkout errors and tested failed payments.',
+        'Built product filters that kept their state when customers opened a product and went back to the results.',
+        'Split large pages into smaller bundles and resized product images to reduce unnecessary downloads.',
+        'Fixed checkout errors that were hard to understand and added tests for empty carts and failed payments.',
       ],
       technologies: ['JavaScript', 'Vue.js', 'CSS / Sass', 'REST APIs'],
     },
@@ -178,12 +179,15 @@ export const resume: Resume = {
           placeholder: true,
         },
       ],
-      description: 'A responsive dashboard with saved filters and shareable reports.',
-      role: 'Frontend developer · Team of three',
-      problem: 'Comparing reporting periods required several pages and spreadsheet exports.',
+      description:
+        'A reporting dashboard with saved views, useful filters, and tables that work on smaller screens.',
+      role: 'Example role: frontend developer · Worked with a designer and an API developer',
+      problem:
+        'The team was exporting spreadsheets to answer routine questions. The existing dashboard had the data, but comparing time periods meant opening several pages and remembering the numbers.',
       contribution:
-        'Built a comparison view with shared date filters, URL state, keyboard navigation, and accessible data tables.',
-      outcome: 'Teams can compare periods and share a report from one view.',
+        'I built a comparison view with shared date filters and put the filter state in the URL. I also added keyboard navigation, empty states, and a table view for the chart data so the numbers were available without relying on color.',
+      outcome:
+        'The result is a single view for comparing periods and sharing a report with a teammate. The main lesson was to agree on the meaning of each metric before designing the charts.',
       technologies: ['Vue.js', 'TypeScript', 'Chart.js'],
       liveUrl: null,
       sourceUrl: null,
@@ -217,13 +221,15 @@ export const resume: Resume = {
           placeholder: true,
         },
       ],
-      description: 'A homewares store with fast browsing and a simple mobile checkout.',
-      role: 'Frontend developer · Partnered with a designer',
+      description:
+        'A small homewares store with quick product browsing and a straightforward mobile checkout.',
+      role: 'Example role: frontend developer · Built with a freelance designer',
       problem:
-        'Mobile shoppers lost their filters, and unclear payment errors made checkout confusing.',
+        'On mobile, shoppers lost their filters after viewing a product. Checkout also showed a generic error whenever a payment failed, leaving people unsure whether they had been charged.',
       contribution:
-        'Added persistent filters and cart state, responsive images, and clear payment messages that preserve entered details.',
-      outcome: 'Shoppers can move between products, results, and checkout without starting over.',
+        'I kept search and filters in the URL, added responsive product images, and built a cart that survives a page refresh. For checkout, I wrote clear messages for each payment state and made sure the form kept the details people had already entered.',
+      outcome:
+        'The finished flow lets shoppers move between results, products, and their cart without starting over. Testing failed payments was as useful as testing a successful order.',
       technologies: ['Nuxt', 'Pinia', 'Stripe'],
       liveUrl: null,
       sourceUrl: null,
@@ -257,14 +263,15 @@ export const resume: Resume = {
           placeholder: true,
         },
       ],
-      description: 'Reusable Vue components for accessible forms, dialogs, and navigation.',
-      role: 'Component library maintainer · Product design team',
+      description:
+        'A Vue component library that gives forms, dialogs, and navigation a consistent starting point.',
+      role: 'Example role: component library maintainer · Partnered with the product design team',
       problem:
-        'Duplicated buttons and form fields made accessibility fixes difficult to apply consistently.',
+        'Each feature had its own buttons and form fields. Fixing a validation or keyboard issue meant finding several versions of the same component and updating them separately.',
       contribution:
-        'Built shared components with the design team, documented their states in Storybook, and tested keyboard and form interactions.',
+        'I started with the most repeated components, agreed on their states with the designer, and documented them in Storybook. The examples cover labels, errors, focus, and loading states, with tests for the interactions that are easy to break.',
       outcome:
-        'One shared component set keeps the interface consistent and makes fixes easier to roll out.',
+        'A smaller shared set of components made fixes easier to apply across the product. Starting with real screens helped keep the API practical; a component only went into the library once it was useful in more than one place.',
       technologies: ['Vue.js', 'Storybook', 'Figma'],
       liveUrl: null,
       sourceUrl: null,
@@ -298,7 +305,7 @@ export const resume: Resume = {
       organization: '[University or institution]',
       period: '[2017] — [2021]',
       description:
-        'Example coursework: data structures, databases, and human–computer interaction.',
+        'Example coursework: data structures, databases, and human–computer interaction. Replace with the subjects relevant to your studies.',
     },
   ],
   certifications: [
@@ -306,7 +313,8 @@ export const resume: Resume = {
       title: '[Certification name]',
       organization: '[Issuing organization]',
       period: '[Year]',
-      description: '[Course focus and credential link]',
+      description:
+        'Add a course or qualification you have completed, what it covered, and a link to the credential.',
     },
   ],
   additional: [
@@ -315,11 +323,13 @@ export const resume: Resume = {
       items: [
         {
           title: 'Open-source contributions',
-          detail: 'Example: fixed a keyboard navigation bug and documented the reproduction.',
+          detail:
+            'Example: fixed a keyboard navigation bug and added a short reproduction to an issue. Link to a contribution you made.',
         },
         {
           title: 'Sharing what I learn',
-          detail: 'Example: a practical guide to testing Vue forms.',
+          detail:
+            'Example: wrote a short guide to testing Vue forms, including validation and loading states. Add your own article or talk.',
         },
       ],
     },
@@ -328,7 +338,8 @@ export const resume: Resume = {
       items: [
         {
           title: '[Award or professional membership]',
-          detail: '[Organization, year, and reason for recognition]',
+          detail:
+            'Add the organization, year, and what the recognition was for. Remove this section if it does not apply.',
         },
       ],
     },

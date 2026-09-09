@@ -124,12 +124,9 @@ onUnmounted(() => resizeObserver?.disconnect())
 }
 .ambient-space {
   position: absolute;
-  opacity: 0.28;
-  mask-image: linear-gradient(90deg, #000, #0003 22%, #0002 78%, #000);
 }
 .ambient-comets {
   position: fixed;
-  opacity: 0.3;
 }
 .ambient-comet {
   --tail-length: 160px;

@@ -129,11 +129,7 @@ onBeforeUnmount(() => {
       <div ref="backdrop" class="project-dialog-backdrop" aria-hidden="true" />
       <div ref="viewport" class="project-dialog-scroll" @click.self="close">
         <article v-if="project" ref="panel" class="project-dialog-panel">
-          <header class="project-dialog-toolbar">
-            <div>
-              <p class="section-label">{{ project.category }} · {{ project.year }}</p>
-              <h2 id="project-dialog-title">{{ project.name }}</h2>
-            </div>
+          <div class="project-dialog-toolbar">
             <button
               ref="closeButton"
               class="dialog-close icon-button"
@@ -143,7 +139,7 @@ onBeforeUnmount(() => {
             >
               <IconGlyph name="close" />
             </button>
-          </header>
+          </div>
           <ProjectMediaCarousel
             v-if="project.media.length"
             :key="project.id"
@@ -151,6 +147,8 @@ onBeforeUnmount(() => {
             :active="phase !== 'closing'"
           />
           <div class="project-dialog-body">
+            <p class="section-label">{{ project.category }} · {{ project.year }}</p>
+            <h2 id="project-dialog-title">{{ project.name }}</h2>
             <p id="project-dialog-description" class="project-dialog-intro">
               {{ project.description }}
             </p>
@@ -189,7 +187,9 @@ onBeforeUnmount(() => {
                 >Source code <IconGlyph name="github" :size="17"
               /></a>
             </div>
-            <p v-if="isTemplate" class="template-note">Sample case study</p>
+            <p v-if="isTemplate" class="template-note">
+              Example case study · Replace this story with your actual work and results.
+            </p>
           </div>
         </article>
       </div>

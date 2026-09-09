@@ -33,7 +33,7 @@ const { left, top, width, height, update: updateBounds } = useElementBounding(sc
 const spring = { stiffness: 90, damping: 20, mass: 0.7 }
 const portraitX = useSpring(0, spring)
 const portraitY = useSpring(0, spring)
-const portraitScrollY = useTransform(props.scrollProgress, [0, 1], ['0%', '-4%'])
+const portraitScrollY = useTransform(props.scrollProgress, [0, 1], ['0%', '-14%'])
 
 function movePortrait(event: PointerEvent) {
   if (!parallaxActive.value || event.pointerType === 'touch' || !width.value || !height.value)
@@ -42,8 +42,8 @@ function movePortrait(event: PointerEvent) {
   // The stationary scene supplies cached bounds, so the moving card cannot feed back into its position.
   const x = Math.max(-1, Math.min(1, ((event.clientX - left.value) / width.value - 0.5) * 2))
   const y = Math.max(-1, Math.min(1, ((event.clientY - top.value) / height.value - 0.5) * 2))
-  portraitX.set(x * -8)
-  portraitY.set(y * -6)
+  portraitX.set(x * -14)
+  portraitY.set(y * -10)
 }
 
 function resetPortrait() {

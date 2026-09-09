@@ -21,7 +21,6 @@ let compact = false
 let pointerInside = false
 let pixelScale = 1
 let technologyOrbitRadiusX = 0
-let galaxyRadius = 0
 let seed = 73
 
 function random() {
@@ -220,15 +219,11 @@ function cacheBounds() {
   if (bounds?.width) {
     const centerX = bounds.left + bounds.width / 2
     const edgeRoom = Math.min(centerX, window.innerWidth - centerX) * pixelScale
-    // Reserve room for the projected arms as well as the orbiting logos.
-    galaxyRadius = Math.max(
-      0,
-      Math.min(width * 0.43, height * 0.43, (edgeRoom - 20 * pixelScale) / 1.2),
-    )
+    const radius = Math.min(width * 0.43, height * 0.43)
     // Keep the outer logo track inside narrow screens, including its halo.
     technologyOrbitRadiusX = Math.max(
       0,
-      Math.min(galaxyRadius * 0.9, (edgeRoom - 28 * pixelScale) / 1.02),
+      Math.min(radius * 0.78, (edgeRoom - 28 * pixelScale) / 1.02),
     )
   }
   pointerInside = false
@@ -309,7 +304,7 @@ function draw(delta = 0) {
   ctx.clearRect(0, 0, width, height)
   const centerX = width * 0.5
   const centerY = height * 0.49
-  const radius = galaxyRadius
+  const radius = Math.min(width * 0.43, height * 0.43)
   // About one revolution per minute. The camera stays fixed; individual
   // celestial bodies, rather than the entire scene, react to the cursor.
   const rotation = elapsed * 0.0001 + 0.45

@@ -2,7 +2,6 @@
 import { computed, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vue'
 import { useEventListener } from '@vueuse/core'
 import {
-  AnimatePresence,
   animate,
   motion,
   stagger,
@@ -33,6 +32,7 @@ const { scrollYProgress: heroProgress } = useScroll({
   offset: ['start start', 'end start'],
 })
 const heroStarsY = useTransform(heroProgress, [0, 1], ['0%', '18%'])
+const heroCopyY = useTransform(heroProgress, [0, 1], ['0%', '5%'])
 const menuButton = useTemplateRef<HTMLButtonElement>('menuButton')
 const navOpen = ref(false)
 const activeSection = ref('home')
@@ -163,7 +163,7 @@ onUnmounted(() => {
     <motion.div class="reading-progress" :style="{ scaleX: scrollYProgress }" aria-hidden="true" />
 
     <header class="site-header">
-      <div class="header-inner container">
+      <div class="header-inner">
         <a class="brand" href="#home" aria-label="Back to introduction" @click="closeMenu">
           <svg
             class="brand-symbol"
@@ -229,34 +229,24 @@ onUnmounted(() => {
           </button>
         </div>
       </div>
-      <AnimatePresence>
-        <motion.nav
-          v-if="navOpen"
-          key="mobile-menu"
-          id="mobile-navigation"
-          class="mobile-navigation"
-          aria-label="Mobile navigation"
-          :initial="{
-            opacity: motionEnabled ? 0 : 1,
-            transform: motionEnabled ? 'translateY(-8px)' : 'none',
-          }"
-          :animate="{ opacity: 1, transform: 'translateY(0px)' }"
-          :exit="{ opacity: 0, transform: 'translateY(-6px)' }"
-          :transition="{ duration: motionEnabled ? 0.16 : 0, ease: 'easeOut' }"
-        >
-          <a
-            v-for="item in navigation"
-            :key="item.id"
-            :href="`#${item.id}`"
-            :aria-current="activeSection === item.id ? 'location' : undefined"
-            @click="onNavigationClick(item.id)"
-            >{{ item.label }}<IconGlyph name="arrow" :size="18" /></a
-          ><button class="mobile-resume-link" :disabled="downloading" @click="downloadFromMenu">
-            {{ downloading ? 'Preparing PDF…' : 'Download resume'
-            }}<IconGlyph name="download" :size="18" />
-          </button>
-        </motion.nav>
-      </AnimatePresence>
+      <nav
+        v-if="navOpen"
+        id="mobile-navigation"
+        class="mobile-navigation"
+        aria-label="Mobile navigation"
+      >
+        <a
+          v-for="item in navigation"
+          :key="item.id"
+          :href="`#${item.id}`"
+          :aria-current="activeSection === item.id ? 'location' : undefined"
+          @click="onNavigationClick(item.id)"
+          >{{ item.label }}<IconGlyph name="arrow" :size="18" /></a
+        ><button class="mobile-resume-link" :disabled="downloading" @click="downloadFromMenu">
+          {{ downloading ? 'Preparing PDF…' : 'Download resume'
+          }}<IconGlyph name="download" :size="18" />
+        </button>
+      </nav>
     </header>
 
     <main id="main-content" tabindex="-1">
@@ -281,9 +271,10 @@ onUnmounted(() => {
             />
           </motion.div>
           <div class="hero-nebula" />
+          <div class="hero-coordinate">PORTFOLIO / {{ year }}</div>
         </div>
         <div class="hero-inner container">
-          <div class="hero-copy">
+          <motion.div class="hero-copy" :style="{ y: motionEnabled ? heroCopyY : '0%' }">
             <div class="availability" data-hero-reveal>
               <span class="status-dot" />{{ resume.availability }}
             </div>
@@ -318,9 +309,19 @@ onUnmounted(() => {
                   rel="noopener noreferrer"
                   :aria-label="link.label"
                   ><IconGlyph :name="link.icon" :size="18" /></a
-              ></template>
+                ><span
+                  v-else
+                  class="unconfigured-social"
+                  role="img"
+                  :aria-label="`${link.label} profile not added yet`"
+                  :title="`${link.label} profile not added yet`"
+                  ><IconGlyph :name="link.icon" :size="18" /></span></template
+              ><span class="social-divider" /><span>Let’s talk about your team.</span>
             </div>
-          </div>
+            <p v-if="resume.isTemplate" class="hero-template-note">
+              Sample resume · Ready for your details
+            </p>
+          </motion.div>
           <div class="hero-visual">
             <SpacePortrait
               :photo="resume.photo"
@@ -337,8 +338,8 @@ onUnmounted(() => {
             ><span>{{ resume.workPreference }}</span>
           </div>
           <a class="scroll-cue" href="#about"
-            ><span>MORE ABOUT ME</span><IconGlyph name="down" :size="16"
-          /></a>
+            ><span>MORE ABOUT ME</span><IconGlyph name="down" :size="16" /></a
+          ><span class="hero-edition">RESUME / {{ year }}</span>
         </div>
       </section>
 
@@ -346,12 +347,13 @@ onUnmounted(() => {
         <RevealBlock class="about-layout"
           ><div class="section-label"><span class="section-marker" />ABOUT ME</div>
           <div class="about-content">
-            <h2>Design to working product<span class="accent-period">.</span></h2>
+            <h2>I like making things<br /><span class="muted-heading">easier to use.</span></h2>
             <p class="summary-copy">{{ resume.summary }}</p>
             <div v-if="resume.highlights.length" class="highlights">
               <div v-for="highlight in resume.highlights" :key="highlight.label" class="highlight">
                 <strong>{{ highlight.value }}</strong
-                ><span>{{ highlight.label }}</span>
+                ><span>{{ highlight.label }}</span
+                ><small>{{ highlight.detail }}</small>
               </div>
             </div>
           </div></RevealBlock
@@ -365,8 +367,10 @@ onUnmounted(() => {
       >
         <RevealBlock class="section-heading"
           ><div>
+            <p class="section-label"><span class="section-marker" />EXPERIENCE</p>
             <h2>Work experience<span class="accent-period">.</span></h2>
-          </div></RevealBlock
+          </div>
+          <p>The teams I’ve worked with<br />and what I helped ship.</p></RevealBlock
         >
         <ExperienceTimeline :jobs="resume.experience" />
       </section>
@@ -374,8 +378,10 @@ onUnmounted(() => {
       <section v-if="resume.projects.length" id="work" class="work-section section container">
         <RevealBlock class="section-heading"
           ><div>
+            <p class="section-label"><span class="section-marker" />SELECTED WORK</p>
             <h2>Selected projects<span class="accent-period">.</span></h2>
-          </div></RevealBlock
+          </div>
+          <p>What I built, why I built it,<br />and what I learned.</p></RevealBlock
         >
         <div class="projects-grid">
           <div
@@ -391,14 +397,19 @@ onUnmounted(() => {
             />
           </div>
         </div>
-        <p v-if="resume.isTemplate" class="template-note">Sample projects</p>
+        <p v-if="resume.isTemplate" class="template-note">
+          <span class="tiny-cross" aria-hidden="true">+</span> These are example projects. Replace
+          them with your own work before sharing.
+        </p>
       </section>
 
       <section v-if="resume.skills.length" id="skills" class="skills-section section container">
         <RevealBlock class="section-heading"
           ><div>
+            <p class="section-label"><span class="section-marker" />TOOLS & CAPABILITIES</p>
             <h2>Skills & tools<span class="accent-period">.</span></h2>
-          </div></RevealBlock
+          </div>
+          <p>Tools I use to build,<br />test, and ship websites.</p></RevealBlock
         >
         <SkillsSpotlight :groups="resume.skills" />
       </section>
@@ -410,8 +421,10 @@ onUnmounted(() => {
       >
         <RevealBlock class="section-heading"
           ><div>
+            <p class="section-label"><span class="section-marker" />EDUCATION & CERTIFICATIONS</p>
             <h2>Education & learning<span class="accent-period">.</span></h2>
-          </div></RevealBlock
+          </div>
+          <p>Formal study and<br />learning along the way.</p></RevealBlock
         >
         <div class="education-grid">
           <RevealBlock v-if="resume.education.length" class="credential-group"
@@ -461,7 +474,8 @@ onUnmounted(() => {
       >
         <RevealBlock class="section-heading"
           ><div>
-            <h2>Beyond work<span class="accent-period">.</span></h2>
+            <p class="section-label"><span class="section-marker" />BEYOND THE DAY JOB</p>
+            <h2>A little more about me<span class="accent-period">.</span></h2>
           </div></RevealBlock
         >
         <div class="beyond-grid">
@@ -518,7 +532,9 @@ onUnmounted(() => {
                 />
               </svg>
             </h2>
-            <p class="contact-description">Let’s talk about your team and what you’re building.</p>
+            <p class="contact-description">
+              Tell me a little about your team and what you’re building.<br />I’d be happy to talk.
+            </p>
             <div class="contact-actions">
               <a :href="`mailto:${resume.email}`" class="contact-email"
                 >{{ resume.email }}<IconGlyph name="arrow" :size="27" /></a
@@ -544,7 +560,10 @@ onUnmounted(() => {
                   target="_blank"
                   rel="noopener noreferrer"
                   class="text-link"
-                  >{{ link.label }}<IconGlyph name="arrow" :size="15" /></a></template
+                  >{{ link.label }}<IconGlyph name="arrow" :size="15" /></a
+                ><span v-else class="profile-placeholder"
+                  >{{ link.label }}<small>Profile not added</small></span
+                ></template
               ><button class="text-link" :disabled="downloading" @click="saveResume">
                 {{ downloading ? 'Preparing PDF…' : 'Download resume'
                 }}<IconGlyph name="download" :size="16" />
