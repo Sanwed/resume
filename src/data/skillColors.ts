@@ -23,6 +23,10 @@ export const skillColors: Record<string, SkillColors> = {
   GraphQL: ['#e535ab', '#f8a1df'],
   PostgreSQL: ['#336791', '#9aceed'],
   Vercel: ['#f0f3fa', '#91a8cd'],
+  'Chart.js': ['#ff6384', '#ffb0c0'],
+  Pinia: ['#ffd859', '#b6de70'],
+  Stripe: ['#635bff', '#b9b4ff'],
+  Storybook: ['#ff4785', '#ffacd0'],
 }
 
 const fallbackColors: SkillColors[] = [

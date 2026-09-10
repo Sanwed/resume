@@ -319,6 +319,5 @@ onUnmounted(() => {
       aria-hidden="true"
       :style="{ x: reflectionX, y: reflectionY, opacity: reflectionOpacity }"
     />
-    <span v-if="!image" class="preview-label">CONCEPT PREVIEW</span>
   </div>
 </template>

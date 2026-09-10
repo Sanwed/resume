@@ -41,6 +41,7 @@ export interface Project {
   technologies: string[]
   liveUrl: string | null
   sourceUrl: string | null
+  skillEvidence?: Record<string, string>
 }
 
 export interface Credential {
@@ -107,10 +108,10 @@ export const resume: Resume = {
     {
       value: '[X]+',
       label: 'Years of experience',
-      detail: 'Add your years in frontend development',
+      detail: '',
     },
-    { value: '[X]', label: 'Projects delivered', detail: 'Add projects you can talk through' },
-    { value: '[X]%', label: 'Performance improvement', detail: 'Replace with a verified result' },
+    { value: '[X]', label: 'Projects delivered', detail: '' },
+    { value: '[X]%', label: 'Performance improvement', detail: '' },
   ],
   experience: [
     {
@@ -181,7 +182,7 @@ export const resume: Resume = {
       ],
       description:
         'A reporting dashboard with saved views, useful filters, and tables that work on smaller screens.',
-      role: 'Example role: frontend developer · Worked with a designer and an API developer',
+      role: 'Frontend developer · Worked with a designer and an API developer',
       problem:
         'The team was exporting spreadsheets to answer routine questions. The existing dashboard had the data, but comparing time periods meant opening several pages and remembering the numbers.',
       contribution:
@@ -189,8 +190,17 @@ export const resume: Resume = {
       outcome:
         'The result is a single view for comparing periods and sharing a report with a teammate. The main lesson was to agree on the meaning of each metric before designing the charts.',
       technologies: ['Vue.js', 'TypeScript', 'Chart.js'],
-      liveUrl: null,
+      // Replace example.com with the deployed project URL.
+      liveUrl: 'https://example.com/#orbit-analytics',
       sourceUrl: null,
+      skillEvidence: {
+        'Vue.js':
+          'I built the reporting views with shared date filters and saved the filter state in the URL.',
+        Accessibility:
+          'I added keyboard navigation and a table alternative so chart data could be read without relying on color.',
+        'Responsive design':
+          'I built a reporting table that keeps the dashboard usable on smaller screens.',
+      },
     },
     {
       id: 'forma',
@@ -223,7 +233,7 @@ export const resume: Resume = {
       ],
       description:
         'A small homewares store with quick product browsing and a straightforward mobile checkout.',
-      role: 'Example role: frontend developer · Built with a freelance designer',
+      role: 'Frontend developer · Built with a freelance designer',
       problem:
         'On mobile, shoppers lost their filters after viewing a product. Checkout also showed a generic error whenever a payment failed, leaving people unsure whether they had been charged.',
       contribution:
@@ -231,8 +241,15 @@ export const resume: Resume = {
       outcome:
         'The finished flow lets shoppers move between results, products, and their cart without starting over. Testing failed payments was as useful as testing a successful order.',
       technologies: ['Nuxt', 'Pinia', 'Stripe'],
-      liveUrl: null,
+      liveUrl: 'https://example.com/#forma-store',
       sourceUrl: null,
+      skillEvidence: {
+        Nuxt: 'I built the storefront in Nuxt, keeping product filters in the URL and the cart available after a refresh.',
+        Testing:
+          'I tested failed payment flows to check that errors were clear and checkout kept the details shoppers had entered.',
+        'Web performance':
+          'I added responsive product images to avoid downloading unnecessarily large assets on mobile.',
+      },
     },
     {
       id: 'prism',
@@ -265,7 +282,7 @@ export const resume: Resume = {
       ],
       description:
         'A Vue component library that gives forms, dialogs, and navigation a consistent starting point.',
-      role: 'Example role: component library maintainer · Partnered with the product design team',
+      role: 'Component library maintainer · Partnered with the product design team',
       problem:
         'Each feature had its own buttons and form fields. Fixing a validation or keyboard issue meant finding several versions of the same component and updating them separately.',
       contribution:
@@ -273,8 +290,20 @@ export const resume: Resume = {
       outcome:
         'A smaller shared set of components made fixes easier to apply across the product. Starting with real screens helped keep the API practical; a component only went into the library once it was useful in more than one place.',
       technologies: ['Vue.js', 'Storybook', 'Figma'],
-      liveUrl: null,
+      liveUrl: 'https://example.com/#prism-ui',
       sourceUrl: null,
+      skillEvidence: {
+        'Vue.js':
+          'I built shared Vue components for repeated form fields, dialogs, and navigation patterns.',
+        Accessibility:
+          'I documented labels, validation errors, and focus states so the team could reuse accessible interaction patterns.',
+        Testing:
+          'I added interaction tests for shared components to catch regressions in behavior that is easy to break.',
+        'Design systems':
+          'I turned repeated interface patterns into a shared component library documented in Storybook.',
+        Figma:
+          'I agreed component states with the product designer before building and documenting the shared library.',
+      },
     },
   ],
   skills: [
@@ -291,7 +320,7 @@ export const resume: Resume = {
     {
       title: 'Quality & delivery',
       description: 'Testing changes and keeping pages fast.',
-      items: ['Vitest', 'Playwright', 'Git', 'CI / CD', 'Web performance'],
+      items: ['Testing', 'Vitest', 'Playwright', 'Git', 'CI / CD', 'Web performance'],
     },
     {
       title: 'Beyond the browser',
@@ -304,8 +333,7 @@ export const resume: Resume = {
       title: '[Degree or qualification]',
       organization: '[University or institution]',
       period: '[2017] — [2021]',
-      description:
-        'Example coursework: data structures, databases, and human–computer interaction. Replace with the subjects relevant to your studies.',
+      description: '',
     },
   ],
   certifications: [
@@ -313,8 +341,7 @@ export const resume: Resume = {
       title: '[Certification name]',
       organization: '[Issuing organization]',
       period: '[Year]',
-      description:
-        'Add a course or qualification you have completed, what it covered, and a link to the credential.',
+      description: '',
     },
   ],
   additional: [
@@ -323,13 +350,11 @@ export const resume: Resume = {
       items: [
         {
           title: 'Open-source contributions',
-          detail:
-            'Example: fixed a keyboard navigation bug and added a short reproduction to an issue. Link to a contribution you made.',
+          detail: '',
         },
         {
           title: 'Sharing what I learn',
-          detail:
-            'Example: wrote a short guide to testing Vue forms, including validation and loading states. Add your own article or talk.',
+          detail: '',
         },
       ],
     },
@@ -338,8 +363,7 @@ export const resume: Resume = {
       items: [
         {
           title: '[Award or professional membership]',
-          detail:
-            'Add the organization, year, and what the recognition was for. Remove this section if it does not apply.',
+          detail: '',
         },
       ],
     },

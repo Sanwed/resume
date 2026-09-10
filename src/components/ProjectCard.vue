@@ -2,6 +2,7 @@
 import type { Project } from '@/data/resume'
 import IconGlyph from '@/components/IconGlyph.vue'
 import ProjectPreview from '@/components/ProjectPreview.vue'
+import ProjectLiveLink from '@/components/ProjectLiveLink.vue'
 
 withDefaults(defineProps<{ project: Project; index?: number; opened?: boolean }>(), {
   index: 0,
@@ -20,9 +21,6 @@ defineEmits<{ open: [project: Project] }>()
         :suspended="opened"
         interactive
       />
-      <span class="project-open-hint" aria-hidden="true"
-        >View case study <IconGlyph name="arrow" :size="12"
-      /></span>
     </div>
     <div class="project-meta">
       <span>{{ project.category }}</span
@@ -43,6 +41,9 @@ defineEmits<{ open: [project: Project] }>()
       <span v-for="technology in project.technologies" :key="technology" class="tag">{{
         technology
       }}</span>
+    </div>
+    <div class="project-card-actions">
+      <ProjectLiveLink :project="project" />
     </div>
   </article>
 </template>

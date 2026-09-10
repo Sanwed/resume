@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, ref, useId, watch } from 'vue'
 import { useDocumentVisibility, useEventListener, useMediaQuery } from '@vueuse/core'
-import { motion, useMotionValue, useSpring } from 'motion-v'
+import { motion, useMotionValue } from 'motion-v'
 import { useResumeMotion } from '@/composables/useResumeMotion'
+
+withDefaults(defineProps<{ target?: string }>(), { target: 'body' })
 
 const motionEnabled = useResumeMotion()
 const finePointer = useMediaQuery('(hover: hover) and (pointer: fine)')
@@ -18,13 +20,14 @@ const enabled = computed(
 const visible = ref(false)
 const interactive = ref(false)
 const pressed = ref(false)
+const cursorId = useId()
+const shapeId = `${cursorId}-shape`
+const fillId = `${cursorId}-fill`
+const borderId = `${cursorId}-border`
 const x = useMotionValue(0)
 const y = useMotionValue(0)
-const spring = { stiffness: 500, damping: 38, mass: 0.45 }
-const haloX = useSpring(x, spring)
-const haloY = useSpring(y, spring)
 const nativeTargets =
-  'input, textarea, select, [contenteditable]:not([contenteditable="false"]), [data-native-cursor], iframe, dialog'
+  'input, textarea, select, [contenteditable]:not([contenteditable="false"]), [data-native-cursor], iframe'
 const interactiveTargets =
   'a[href], button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary, label[for]'
 
@@ -32,8 +35,6 @@ function hideCursor() {
   visible.value = false
   interactive.value = false
   pressed.value = false
-  haloX.jump(x.get())
-  haloY.jump(y.get())
 }
 
 function moveCursor(event: PointerEvent) {
@@ -48,13 +49,9 @@ function moveCursor(event: PointerEvent) {
     return
   }
 
-  // Keep the black hole centered on the hit point; only its glow trails the pointer.
+  // Anchor the arrow tip to the hit point, including during hover and press scaling.
   x.set(event.clientX)
   y.set(event.clientY)
-  if (!visible.value) {
-    haloX.jump(event.clientX)
-    haloY.jump(event.clientY)
-  }
   interactive.value = !!target.closest(interactiveTargets)
   visible.value = true
 }
@@ -64,7 +61,8 @@ useEventListener('pointerover', moveCursor, { passive: true })
 useEventListener('pointerout', (event: PointerEvent) => {
   if (!event.relatedTarget) hideCursor()
 })
-useEventListener('pointerdown', () => {
+useEventListener('pointerdown', (event: PointerEvent) => {
+  moveCursor(event)
   if (visible.value) pressed.value = true
 })
 useEventListener('pointerup', () => {
@@ -79,7 +77,7 @@ watch(enabled, (active) => {
 </script>
 
 <template>
-  <Teleport to="body">
+  <Teleport :to="target">
     <div
       class="space-cursor"
       :data-active="visible"
@@ -87,18 +85,46 @@ watch(enabled, (active) => {
       :data-pressed="pressed"
       aria-hidden="true"
     >
-      <motion.div class="space-cursor-glow" :style="{ x: haloX, y: haloY }">
-        <div class="black-hole-halo" />
-      </motion.div>
       <motion.div class="space-cursor-point" :style="{ x, y }">
-        <div class="black-hole">
-          <div class="black-hole-disk"><div class="black-hole-flow" /></div>
-          <div class="black-hole-lensing"><div class="black-hole-photons" /></div>
-          <div class="black-hole-core" />
-          <div class="black-hole-disk black-hole-disk-front">
-            <div class="black-hole-flow" />
-          </div>
-        </div>
+        <svg class="cursor-arrow" width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <defs>
+            <path
+              :id="shapeId"
+              d="M5.1 3.8L21.9 10.2Q24 11 21.9 11.8L15.6 14.2Q14.6 14.6 14.2 15.6L11.8 21.9Q11 24 10.2 21.9L3.8 5.1Q2.7 2.7 5.1 3.8Z"
+            />
+            <linearGradient
+              :id="fillId"
+              x1="3"
+              y1="3"
+              x2="24"
+              y2="24"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop stop-color="#292d3b" />
+              <stop offset="1" stop-color="#0b0d16" />
+            </linearGradient>
+            <linearGradient
+              :id="borderId"
+              x1="3"
+              y1="3"
+              x2="24"
+              y2="24"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop stop-color="#f5f4ff" />
+              <stop offset="0.55" stop-color="#d9d5ec" />
+              <stop offset="1" stop-color="#b6a4e8" />
+            </linearGradient>
+          </defs>
+          <use class="cursor-border-glow" :href="`#${shapeId}`" />
+          <use
+            class="cursor-body"
+            :href="`#${shapeId}`"
+            :fill="`url(#${fillId})`"
+            :stroke="`url(#${borderId})`"
+          />
+          <use class="cursor-border-highlight" :href="`#${shapeId}`" />
+        </svg>
       </motion.div>
     </div>
   </Teleport>
@@ -113,129 +139,55 @@ watch(enabled, (active) => {
   pointer-events: none;
   visibility: hidden;
 }
-.space-cursor-point,
-.space-cursor-glow {
-  position: absolute;
-}
 .space-cursor-point {
-  top: -24px;
-  left: -24px;
-  width: 48px;
-  height: 48px;
-}
-.space-cursor-glow {
-  top: -30px;
-  left: -30px;
-  width: 60px;
-  height: 60px;
-}
-.black-hole,
-.black-hole-halo {
-  width: 100%;
-  height: 100%;
-  transition:
-    transform 180ms ease-out,
-    opacity 180ms ease-out;
-}
-.black-hole {
-  position: relative;
-  isolation: isolate;
-}
-.black-hole-halo {
-  border-radius: 50%;
-  opacity: 0.55;
-  background: radial-gradient(
-    circle,
-    transparent 14%,
-    #ffdda63d 23%,
-    #cbbdf830 34%,
-    #8f70d11a 46%,
-    transparent 69%
-  );
-}
-.black-hole-disk {
   position: absolute;
-  inset: 0;
-  transform: rotate(-18deg) scaleY(0.32);
+  top: -3px;
+  left: -3px;
+  width: 28px;
+  height: 28px;
 }
-.black-hole-flow {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: conic-gradient(
-    #fff5dc,
-    #ffcf88 12%,
-    #ac8fdd 26%,
-    #70529580 38%,
-    #ffdc9e 52%,
-    #fff8e8 63%,
-    #bda9f0 77%,
-    #8261bca6 89%,
-    #fff5dc
-  );
-  mask-image: radial-gradient(
-    closest-side,
-    transparent 29%,
-    #0008 39%,
-    #000 48%,
-    #000 58%,
-    #0009 69%,
-    transparent 88%
-  );
-  animation: cursor-accretion 4.5s linear infinite;
-  animation-play-state: paused;
+.cursor-arrow {
+  display: block;
+  overflow: visible;
+  transform-origin: 3px 3px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: transform 160ms ease-out;
 }
-.black-hole-lensing {
-  position: absolute;
-  inset: 14px;
-  border: 1px solid #ffe6bda6;
-  border-radius: 50%;
-  background: #050610;
-  box-shadow:
-    0 0 4px #ffe0ae66,
-    0 0 9px #ba9cef4d;
+.cursor-body {
+  stroke-width: 1.4;
+  filter: drop-shadow(0 2px 2px #00000080);
 }
-.black-hole-photons {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: conic-gradient(#fff5d9, #bda9f0, #9c71c8, #ffd69c, #fff5d9);
-  mask-image: radial-gradient(closest-side, transparent 68%, #000 87%, #000 96%, transparent);
-  animation: cursor-accretion 7s linear infinite reverse;
-  animation-play-state: paused;
+.cursor-border-glow,
+.cursor-border-highlight {
+  fill: none;
+  opacity: 0;
+  transition: opacity 160ms ease-out;
 }
-.black-hole-core {
-  position: absolute;
-  inset: 17px;
-  border-radius: 50%;
-  background: #010208;
-  box-shadow: 0 0 2px 1px #03040a;
+.cursor-border-glow {
+  stroke: #cbbdf8;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 3px #e0d4ff) drop-shadow(0 0 7px #b89aef);
 }
-.black-hole-disk-front {
-  clip-path: inset(50% 0 0);
+.cursor-border-highlight {
+  stroke: #f5efff;
+  stroke-width: 1.4;
 }
-.space-cursor[data-active='true'] .black-hole-flow,
-.space-cursor[data-active='true'] .black-hole-photons {
-  animation-play-state: running;
+.space-cursor[data-interactive='true'] .cursor-arrow {
+  transform: scale(1.06);
 }
-.space-cursor[data-interactive='true'] .black-hole {
-  transform: scale(1.18);
+.space-cursor[data-interactive='true'] .cursor-border-glow {
+  opacity: 0.85;
 }
-.space-cursor[data-interactive='true'] .black-hole-halo {
-  transform: scale(1.18);
+.space-cursor[data-interactive='true'] .cursor-border-highlight {
+  opacity: 0.75;
+}
+.space-cursor[data-pressed='true'] .cursor-arrow {
+  transform: scale(0.94);
+}
+.space-cursor[data-pressed='true'] .cursor-border-glow,
+.space-cursor[data-pressed='true'] .cursor-border-highlight {
   opacity: 1;
-}
-.space-cursor[data-pressed='true'] .black-hole {
-  transform: scale(0.84);
-}
-.space-cursor[data-pressed='true'] .black-hole-halo {
-  transform: scale(0.9);
-  opacity: 0.8;
-}
-@keyframes cursor-accretion {
-  to {
-    transform: rotate(360deg);
-  }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .space-cursor {
@@ -244,21 +196,13 @@ watch(enabled, (active) => {
   .space-cursor[data-active='true'] {
     visibility: visible;
   }
-  .space-cursor[data-active='true'] .space-cursor-point,
-  .space-cursor[data-active='true'] .space-cursor-glow {
+  .space-cursor[data-active='true'] .space-cursor-point {
     will-change: transform;
   }
-  body:has(.space-cursor[data-active='true']):not(:has(dialog[open])),
-  body:has(.space-cursor[data-active='true']):not(:has(dialog[open])) * {
+  body:has(.space-cursor[data-active='true']),
+  body:has(.space-cursor[data-active='true']) * {
     cursor: none !important;
   }
-}
-body:has(dialog[open]) .space-cursor {
-  visibility: hidden;
-}
-body:has(dialog[open]) .space-cursor .black-hole-flow,
-body:has(dialog[open]) .space-cursor .black-hole-photons {
-  animation-play-state: paused;
 }
 @media print {
   .space-cursor {

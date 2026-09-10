@@ -2,15 +2,17 @@
 import { nextTick, onBeforeUnmount, ref, useTemplateRef, watch } from 'vue'
 import { animate, type AnimationPlaybackControls } from 'motion-v'
 import type { Project } from '@/data/resume'
+import { colorsForSkill } from '@/data/skillColors'
 import { useResumeMotion } from '@/composables/useResumeMotion'
 import IconGlyph from '@/components/IconGlyph.vue'
 import ProjectMediaCarousel from '@/components/ProjectMediaCarousel.vue'
+import ProjectLiveLink from '@/components/ProjectLiveLink.vue'
 
-const props = defineProps<{ project: Project | null; isTemplate: boolean }>()
+const props = defineProps<{ project: Project | null }>()
 const emit = defineEmits<{ close: [] }>()
 const dialog = useTemplateRef<HTMLDialogElement>('dialog')
 const closeButton = useTemplateRef<HTMLButtonElement>('closeButton')
-const viewport = useTemplateRef<HTMLElement>('viewport')
+const content = useTemplateRef<HTMLElement>('content')
 const panel = useTemplateRef<HTMLElement>('panel')
 const backdrop = useTemplateRef<HTMLElement>('backdrop')
 const enabled = useResumeMotion()
@@ -42,7 +44,7 @@ watch(
     dialog.value.showModal()
     await nextTick()
     if (phase.value !== 'opening' || !dialog.value?.open) return
-    if (viewport.value) viewport.value.scrollTop = 0
+    if (content.value) content.value.scrollTop = 0
     closeButton.value?.focus({ preventScroll: true })
     if (!enabled.value || !panel.value || !backdrop.value) {
       phase.value = 'open'
@@ -118,6 +120,7 @@ onBeforeUnmount(() => {
 <template>
   <Teleport to="body">
     <dialog
+      id="project-dialog"
       ref="dialog"
       class="project-dialog"
       :data-state="phase"
@@ -127,9 +130,13 @@ onBeforeUnmount(() => {
       @close="onClose"
     >
       <div ref="backdrop" class="project-dialog-backdrop" aria-hidden="true" />
-      <div ref="viewport" class="project-dialog-scroll" @click.self="close">
+      <div class="project-dialog-overlay" @click.self="close">
         <article v-if="project" ref="panel" class="project-dialog-panel">
-          <div class="project-dialog-toolbar">
+          <header class="project-dialog-header">
+            <div class="project-dialog-heading">
+              <h2 id="project-dialog-title">{{ project.name }}</h2>
+              <p class="section-label">{{ project.category }} · {{ project.year }}</p>
+            </div>
             <button
               ref="closeButton"
               class="dialog-close icon-button"
@@ -137,59 +144,55 @@ onBeforeUnmount(() => {
               autofocus
               @click="close"
             >
-              <IconGlyph name="close" />
+              <IconGlyph name="close" :size="18" />
             </button>
-          </div>
-          <ProjectMediaCarousel
-            v-if="project.media.length"
-            :key="project.id"
-            :project="project"
-            :active="phase !== 'closing'"
-          />
-          <div class="project-dialog-body">
-            <p class="section-label">{{ project.category }} · {{ project.year }}</p>
-            <h2 id="project-dialog-title">{{ project.name }}</h2>
-            <p id="project-dialog-description" class="project-dialog-intro">
-              {{ project.description }}
-            </p>
-            <p class="project-role">{{ project.role }}</p>
-            <div class="project-case-section">
-              <h3>The challenge</h3>
-              <p>{{ project.problem }}</p>
+          </header>
+          <div ref="content" class="project-dialog-content">
+            <ProjectMediaCarousel
+              v-if="project.media.length"
+              :key="project.id"
+              :project="project"
+              :active="phase !== 'closing'"
+            />
+            <div class="project-dialog-body">
+              <ul class="project-dialog-skills" aria-label="Technologies">
+                <li
+                  v-for="technology in project.technologies"
+                  :key="technology"
+                  class="project-skill"
+                  :style="{ '--skill-color': colorsForSkill(technology)[0] }"
+                >
+                  <span class="project-skill-dot" aria-hidden="true" />{{ technology }}
+                </li>
+              </ul>
+              <div class="project-dialog-links">
+                <ProjectLiveLink :project="project" />
+                <a
+                  v-if="project.sourceUrl"
+                  :href="project.sourceUrl"
+                  class="button button-secondary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Source code <IconGlyph name="github" :size="17"
+                /></a>
+              </div>
+              <p id="project-dialog-description" class="project-dialog-intro">
+                {{ project.description }}
+              </p>
+              <p class="project-role">{{ project.role }}</p>
+              <div class="project-case-section">
+                <h3>The challenge</h3>
+                <p>{{ project.problem }}</p>
+              </div>
+              <div class="project-case-section">
+                <h3>My contribution</h3>
+                <p>{{ project.contribution }}</p>
+              </div>
+              <div class="project-case-section">
+                <h3>The outcome</h3>
+                <p>{{ project.outcome }}</p>
+              </div>
             </div>
-            <div class="project-case-section">
-              <h3>My contribution</h3>
-              <p>{{ project.contribution }}</p>
-            </div>
-            <div class="project-case-section">
-              <h3>The outcome</h3>
-              <p>{{ project.outcome }}</p>
-            </div>
-            <div class="tag-list">
-              <span v-for="technology in project.technologies" :key="technology" class="tag">{{
-                technology
-              }}</span>
-            </div>
-            <div v-if="project.liveUrl || project.sourceUrl" class="project-dialog-links">
-              <a
-                v-if="project.liveUrl"
-                :href="project.liveUrl"
-                class="button button-primary"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Live project <IconGlyph name="arrow" :size="17" /></a
-              ><a
-                v-if="project.sourceUrl"
-                :href="project.sourceUrl"
-                class="button button-secondary"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Source code <IconGlyph name="github" :size="17"
-              /></a>
-            </div>
-            <p v-if="isTemplate" class="template-note">
-              Example case study · Replace this story with your actual work and results.
-            </p>
           </div>
         </article>
       </div>

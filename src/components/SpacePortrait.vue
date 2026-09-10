@@ -3,7 +3,6 @@ import { computed, ref, useTemplateRef, watch } from 'vue'
 import { useDocumentVisibility, useElementBounding, useMediaQuery } from '@vueuse/core'
 import { motion, useInView, useSpring, useTransform, type MotionValue } from 'motion-v'
 import { useResumeMotion } from '@/composables/useResumeMotion'
-import IconGlyph from '@/components/IconGlyph.vue'
 import ConstellationField from '@/components/ConstellationField.vue'
 
 const props = defineProps<{
@@ -95,7 +94,7 @@ watch(parallaxActive, (active) => {
           v-else
           class="portrait-placeholder"
           role="img"
-          aria-label="Photo placeholder. Replace with your own portrait."
+          :aria-label="`Portrait illustration for ${name}`"
         >
           <div class="portrait-coordinate" aria-hidden="true">{{ initials }} / PORTRAIT</div>
           <svg class="portrait-silhouette" viewBox="0 0 400 500" fill="none" aria-hidden="true">
@@ -131,9 +130,6 @@ watch(parallaxActive, (active) => {
             />
             <path d="m144 318 56 60 56-60M200 378v122" stroke="#a6a0c7" stroke-opacity=".16" />
           </svg>
-          <div class="photo-placeholder-label">
-            <IconGlyph name="star" :size="19" /><span>Your photo here</span>
-          </div>
         </div>
         <div class="portrait-caption">
           <span>{{ name }}</span

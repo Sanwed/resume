@@ -158,7 +158,7 @@ onUnmounted(() => {
 <template>
   <div class="resume-site" :class="{ 'motion-paused': !motionEnabled }">
     <AmbientSpace />
-    <SpaceCursor />
+    <SpaceCursor :target="selectedProject ? '#project-dialog' : 'body'" />
     <a class="skip-link" href="#main-content">Skip to content</a>
     <motion.div class="reading-progress" :style="{ scaleX: scrollYProgress }" aria-hidden="true" />
 
@@ -197,13 +197,6 @@ onUnmounted(() => {
             :aria-label="
               reducedMotion
                 ? 'Reduced motion is enabled by your system'
-                : paused
-                  ? 'Enable animations'
-                  : 'Pause animations'
-            "
-            :title="
-              reducedMotion
-                ? 'System reduced motion is enabled'
                 : paused
                   ? 'Enable animations'
                   : 'Pause animations'
@@ -314,13 +307,9 @@ onUnmounted(() => {
                   class="unconfigured-social"
                   role="img"
                   :aria-label="`${link.label} profile not added yet`"
-                  :title="`${link.label} profile not added yet`"
                   ><IconGlyph :name="link.icon" :size="18" /></span></template
               ><span class="social-divider" /><span>Let’s talk about your team.</span>
             </div>
-            <p v-if="resume.isTemplate" class="hero-template-note">
-              Sample resume · Ready for your details
-            </p>
           </motion.div>
           <div class="hero-visual">
             <SpacePortrait
@@ -353,7 +342,7 @@ onUnmounted(() => {
               <div v-for="highlight in resume.highlights" :key="highlight.label" class="highlight">
                 <strong>{{ highlight.value }}</strong
                 ><span>{{ highlight.label }}</span
-                ><small>{{ highlight.detail }}</small>
+                ><small v-if="highlight.detail">{{ highlight.detail }}</small>
               </div>
             </div>
           </div></RevealBlock
@@ -397,10 +386,6 @@ onUnmounted(() => {
             />
           </div>
         </div>
-        <p v-if="resume.isTemplate" class="template-note">
-          <span class="tiny-cross" aria-hidden="true">+</span> These are example projects. Replace
-          them with your own work before sharing.
-        </p>
       </section>
 
       <section v-if="resume.skills.length" id="skills" class="skills-section section container">
@@ -411,7 +396,7 @@ onUnmounted(() => {
           </div>
           <p>Tools I use to build,<br />test, and ship websites.</p></RevealBlock
         >
-        <SkillsSpotlight :groups="resume.skills" />
+        <SkillsSpotlight :groups="resume.skills" :projects="resume.projects" @open="openProject" />
       </section>
 
       <section
@@ -436,7 +421,7 @@ onUnmounted(() => {
               <span class="credential-period">{{ item.period }}</span>
               <h4>{{ item.title }}</h4>
               <p class="credential-organization">{{ item.organization }}</p>
-              <p>{{ item.description }}</p>
+              <p v-if="item.description">{{ item.description }}</p>
               <a
                 v-if="item.url"
                 :href="item.url"
@@ -454,7 +439,7 @@ onUnmounted(() => {
               <span class="credential-period">{{ item.period }}</span>
               <h4>{{ item.title }}</h4>
               <p class="credential-organization">{{ item.organization }}</p>
-              <p>{{ item.description }}</p>
+              <p v-if="item.description">{{ item.description }}</p>
               <a
                 v-if="item.url"
                 :href="item.url"
@@ -494,7 +479,7 @@ onUnmounted(() => {
                 >{{ item.title }}<IconGlyph name="arrow" :size="15"
               /></a>
               <h4 v-else>{{ item.title }}</h4>
-              <p>{{ item.detail }}</p>
+              <p v-if="item.detail">{{ item.detail }}</p>
             </div></RevealBlock
           ><RevealBlock
             v-if="resume.languages.length || resume.interests.length"
@@ -541,7 +526,6 @@ onUnmounted(() => {
               ><button
                 class="copy-button icon-button"
                 aria-label="Copy email address"
-                title="Copy email address"
                 @click="copyEmail"
               >
                 <IconGlyph name="copy" :size="18" />
@@ -560,10 +544,7 @@ onUnmounted(() => {
                   target="_blank"
                   rel="noopener noreferrer"
                   class="text-link"
-                  >{{ link.label }}<IconGlyph name="arrow" :size="15" /></a
-                ><span v-else class="profile-placeholder"
-                  >{{ link.label }}<small>Profile not added</small></span
-                ></template
+                  >{{ link.label }}<IconGlyph name="arrow" :size="15" /></a></template
               ><button class="text-link" :disabled="downloading" @click="saveResume">
                 {{ downloading ? 'Preparing PDF…' : 'Download resume'
                 }}<IconGlyph name="download" :size="16" />
@@ -579,19 +560,11 @@ onUnmounted(() => {
       >
       <p>{{ resume.role }} · {{ year }}</p>
       <a href="#home" class="back-to-top">BACK TO TOP<IconGlyph name="arrow" :size="15" /></a>
-      <p v-if="resume.isTemplate" class="footer-template-note">
-        Sample resume · The experience and projects are examples. Add your own details before
-        sharing.
-      </p>
     </footer>
     <div class="notice" :class="{ 'notice-visible': notice }" role="status" aria-live="polite">
       {{ notice }}
     </div>
 
-    <ProjectDetails
-      :project="selectedProject"
-      :is-template="resume.isTemplate"
-      @close="selectedProject = null"
-    />
+    <ProjectDetails :project="selectedProject" @close="selectedProject = null" />
   </div>
 </template>
