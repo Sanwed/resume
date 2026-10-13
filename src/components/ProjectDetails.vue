@@ -2,7 +2,7 @@
 import { nextTick, onBeforeUnmount, ref, useTemplateRef, watch } from 'vue'
 import { animate, type AnimationPlaybackControls } from 'motion-v'
 import type { Project } from '@/data/resume'
-import { colorsForSkill } from '@/data/skillColors'
+import SkillTags from '@/components/SkillTags.vue'
 import { useResumeMotion } from '@/composables/useResumeMotion'
 import IconGlyph from '@/components/IconGlyph.vue'
 import ProjectMediaCarousel from '@/components/ProjectMediaCarousel.vue'
@@ -119,16 +119,9 @@ onBeforeUnmount(() => {
 
 <template>
   <Teleport to="body">
-    <dialog
-      id="project-dialog"
-      ref="dialog"
-      class="project-dialog"
-      :data-state="phase"
-      aria-labelledby="project-dialog-title"
-      aria-describedby="project-dialog-description"
-      @cancel.prevent="close"
-      @close="onClose"
-    >
+    <dialog id="project-dialog" ref="dialog" class="project-dialog" :data-state="phase"
+      aria-labelledby="project-dialog-title" aria-describedby="project-dialog-description" @cancel.prevent="close"
+      @close="onClose">
       <div ref="backdrop" class="project-dialog-backdrop" aria-hidden="true" />
       <div class="project-dialog-overlay" @click.self="close">
         <article v-if="project" ref="panel" class="project-dialog-panel">
@@ -137,44 +130,22 @@ onBeforeUnmount(() => {
               <h2 id="project-dialog-title">{{ project.name }}</h2>
               <p class="section-label">{{ project.category }} · {{ project.year }}</p>
             </div>
-            <button
-              ref="closeButton"
-              class="dialog-close icon-button"
-              aria-label="Close project details"
-              autofocus
-              @click="close"
-            >
+            <button ref="closeButton" class="dialog-close icon-button" aria-label="Close project details" autofocus
+              @click="close">
               <IconGlyph name="close" :size="18" />
             </button>
           </header>
           <div ref="content" class="project-dialog-content">
-            <ProjectMediaCarousel
-              v-if="project.media.length"
-              :key="project.id"
-              :project="project"
-              :active="phase !== 'closing'"
-            />
+            <ProjectMediaCarousel v-if="project.media.length" :key="project.id" :project="project"
+              :active="phase !== 'closing'" />
             <div class="project-dialog-body">
-              <ul class="project-dialog-skills" aria-label="Technologies">
-                <li
-                  v-for="technology in project.technologies"
-                  :key="technology"
-                  class="project-skill"
-                  :style="{ '--skill-color': colorsForSkill(technology)[0] }"
-                >
-                  <span class="project-skill-dot" aria-hidden="true" />{{ technology }}
-                </li>
-              </ul>
+              <SkillTags :skills="project.technologies" />
               <div class="project-dialog-links">
                 <ProjectLiveLink :project="project" />
-                <a
-                  v-if="project.sourceUrl"
-                  :href="project.sourceUrl"
-                  class="button button-secondary"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Source code <IconGlyph name="github" :size="17"
-                /></a>
+                <a v-if="project.sourceUrl" :href="project.sourceUrl" class="button button-secondary" target="_blank"
+                  rel="noopener noreferrer">Source code
+                  <IconGlyph name="github" :size="17" />
+                </a>
               </div>
               <p id="project-dialog-description" class="project-dialog-intro">
                 {{ project.description }}
@@ -188,7 +159,7 @@ onBeforeUnmount(() => {
                 <h3>My contribution</h3>
                 <p>{{ project.contribution }}</p>
               </div>
-              <div class="project-case-section">
+              <div v-if="project.outcome" class="project-case-section">
                 <h3>The outcome</h3>
                 <p>{{ project.outcome }}</p>
               </div>

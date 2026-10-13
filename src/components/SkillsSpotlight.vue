@@ -4,16 +4,15 @@ import type { Project, Resume } from '@/data/resume'
 import { colorsForSkill } from '@/data/skillColors'
 import { useResumeMotion } from '@/composables/useResumeMotion'
 import RevealBlock from '@/components/RevealBlock.vue'
+import SitePopover from '@/components/SitePopover.vue'
 import IconGlyph from '@/components/IconGlyph.vue'
 
 const props = defineProps<{ groups: Resume['skills']; projects: Project[] }>()
-defineEmits<{ open: [project: Project] }>()
+const emit = defineEmits<{ open: [project: Project] }>()
 const root = useTemplateRef<HTMLElement>('root')
 const enabled = useResumeMotion()
 const focusIndices = ref<Record<string, number>>({})
-const selectedSkill = ref<string | null>(null)
 const hintId = `skill-hover-hint-${useId()}`
-const evidenceId = `skill-evidence-${useId()}`
 const groups = computed(() =>
   props.groups.map((group) => ({
     ...group,
@@ -21,12 +20,19 @@ const groups = computed(() =>
       name,
       colors: colorsForSkill(name),
       evidence: props.projects.flatMap((project) => {
-        const description = project.skillEvidence?.[name]
+        const description =
+          project.skillEvidence?.[name] ??
+          (project.technologies.includes(name) ? project.description : undefined)
         return description ? [{ project, description }] : []
       }),
     })),
   })),
 )
+
+function showProject(project: Project, close: () => void) {
+  close()
+  emit('open', project)
+}
 
 function navigate(event: KeyboardEvent, groupIndex: number) {
   if (event.altKey || event.ctrlKey || event.metaKey) return
@@ -49,8 +55,8 @@ function navigate(event: KeyboardEvent, groupIndex: number) {
 <template>
   <div ref="root" class="skills-spotlight" :class="{ 'skill-transitions': enabled }">
     <p :id="hintId" class="skill-keyboard-hint">
-      Use the arrow keys to move between skills with project evidence. Press Enter or Space to
-      expand.
+      Use the arrow keys to move between skills with project evidence. Press Enter or Space to view
+      related projects.
     </p>
     <div class="skills-grid">
       <RevealBlock
@@ -73,55 +79,71 @@ function navigate(event: KeyboardEvent, groupIndex: number) {
             :key="skill.name"
             :style="{ '--skill-color': skill.colors[0], '--skill-light': skill.colors[1] }"
           >
-            <button
-              v-if="skill.evidence.length"
-              type="button"
-              class="skill-hover"
-              :data-skill="skill.name"
-              :aria-expanded="selectedSkill === skill.name"
-              :aria-controls="`${evidenceId}-${groupIndex}-${index}`"
-              :tabindex="
-                (focusIndices[group.title] ??
-                  group.skills.findIndex((item) => item.evidence.length)) === index
-                  ? 0
-                  : -1
-              "
-              @focus="focusIndices[group.title] = index"
-              @keydown="navigate($event, groupIndex)"
-              @click="selectedSkill = selectedSkill === skill.name ? null : skill.name"
-            >
-              <span class="skill-color-star" aria-hidden="true" />
-              <span class="skill-label">{{ skill.name }}</span>
-              <IconGlyph name="down" :size="13" class="skill-disclosure" />
-            </button>
+            <SitePopover v-if="skill.evidence.length" :label="`${skill.name} in projects`">
+              <template #trigger="{ open, toggle, panelId }">
+                <button
+                  type="button"
+                  class="skill-hover"
+                  :data-skill="skill.name"
+                  aria-haspopup="dialog"
+                  :aria-expanded="open"
+                  :aria-controls="open ? panelId : undefined"
+                  :tabindex="
+                    (focusIndices[group.title] ??
+                      group.skills.findIndex((item) => item.evidence.length)) === index
+                      ? 0
+                      : -1
+                  "
+                  @focus="focusIndices[group.title] = index"
+                  @keydown="navigate($event, groupIndex)"
+                  @click="toggle"
+                >
+                  <span class="skill-color-star" aria-hidden="true" />
+                  <span class="skill-label">{{ skill.name }}</span>
+                  <span class="skill-project-count"
+                    >{{ skill.evidence.length
+                    }}<span class="sr-only">
+                      related {{ skill.evidence.length === 1 ? 'project' : 'projects' }}</span
+                    ></span
+                  >
+                  <IconGlyph name="arrow" :size="13" class="skill-disclosure" />
+                </button>
+              </template>
+              <template #default="{ close }">
+                <div class="skill-popover-heading">
+                  <h3>{{ skill.name }}</h3>
+                  <button
+                    type="button"
+                    class="icon-button"
+                    :aria-label="`Close ${skill.name} projects`"
+                    @click="close()"
+                  >
+                    <IconGlyph name="close" :size="16" />
+                  </button>
+                </div>
+                <article
+                  v-for="item in skill.evidence"
+                  :key="item.project.id"
+                  class="skill-evidence-project"
+                >
+                  <h4>{{ item.project.name }}</h4>
+                  <p>{{ item.description }}</p>
+                  <button
+                    type="button"
+                    class="text-link"
+                    aria-haspopup="dialog"
+                    :aria-label="`View case study: ${item.project.name}`"
+                    @click="showProject(item.project, close)"
+                  >
+                    View project <IconGlyph name="arrow" :size="14" />
+                  </button>
+                </article>
+              </template>
+            </SitePopover>
             <span v-else class="skill-hover" :data-skill="skill.name">
               <span class="skill-color-star" aria-hidden="true" />
               <span class="skill-label">{{ skill.name }}</span>
             </span>
-            <div
-              v-if="skill.evidence.length"
-              v-show="selectedSkill === skill.name"
-              :id="`${evidenceId}-${groupIndex}-${index}`"
-              class="skill-evidence"
-            >
-              <article
-                v-for="item in skill.evidence"
-                :key="item.project.id"
-                class="skill-evidence-project"
-              >
-                <h4>{{ item.project.name }}</h4>
-                <p>{{ item.description }}</p>
-                <button
-                  type="button"
-                  class="text-link"
-                  aria-haspopup="dialog"
-                  :aria-label="`View case study: ${item.project.name}`"
-                  @click="$emit('open', item.project)"
-                >
-                  View case study <IconGlyph name="arrow" :size="14" />
-                </button>
-              </article>
-            </div>
           </li>
         </ul>
       </RevealBlock>
@@ -193,37 +215,54 @@ function navigate(event: KeyboardEvent, groupIndex: number) {
   color: var(--muted);
 }
 .skill-hover[aria-expanded='true'] .skill-disclosure {
-  transform: rotate(180deg);
   color: var(--accent);
 }
-.skill-evidence {
-  margin: 8px 0 16px;
-  padding: 16px;
-  border: 1px solid color-mix(in srgb, var(--skill-color) 25%, var(--line));
-  border-radius: 8px;
-  background: #10131de8;
+.skill-project-count {
+  margin-left: auto;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.skill-disclosure {
+  margin-left: 0;
+}
+.skill-popover-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: -5px -5px 12px 0;
+}
+.skill-popover-heading h3 {
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 500;
+}
+.skill-popover-heading .icon-button {
+  width: 36px;
+  height: 36px;
+  border-color: transparent;
 }
 .skill-evidence-project + .skill-evidence-project {
   margin-top: 16px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
 }
-.skill-evidence h4 {
+.skill-evidence-project h4 {
   font-family: var(--display);
   font-size: 15px;
   font-weight: 500;
-  color: var(--text);
+  color: var(--accent);
 }
-.skill-group .skill-evidence p {
-  margin: 8px 0 12px;
+.skill-evidence-project p {
+  margin: 8px 0;
   font-size: 13px;
   line-height: 1.75;
   color: var(--soft);
 }
-.skill-evidence .text-link {
+.skill-evidence-project .text-link {
   font-size: 12px;
   min-height: 36px;
-  padding: 0;
 }
 .skill-color-star {
   position: relative;
@@ -294,7 +333,6 @@ function navigate(event: KeyboardEvent, groupIndex: number) {
   }
 }
 @media print {
-  .skill-evidence,
   .skill-disclosure {
     display: none;
   }

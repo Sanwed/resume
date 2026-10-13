@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import SkillTags from '@/components/SkillTags.vue'
 import type { Project } from '@/data/resume'
 import IconGlyph from '@/components/IconGlyph.vue'
 import ProjectPreview from '@/components/ProjectPreview.vue'
 import ProjectLiveLink from '@/components/ProjectLiveLink.vue'
 
-withDefaults(defineProps<{ project: Project; index?: number; opened?: boolean }>(), {
-  index: 0,
+withDefaults(defineProps<{ project: Project; opened?: boolean }>(), {
   opened: false,
 })
 defineEmits<{ open: [project: Project] }>()
@@ -13,15 +13,16 @@ defineEmits<{ open: [project: Project] }>()
 
 <template>
   <article class="project-card">
-    <div class="project-visual">
-      <ProjectPreview
-        :theme="project.theme"
-        :image="project.image"
-        :delay="index * 0.09"
-        :suspended="opened"
-        interactive
-      />
-    </div>
+    <button
+      type="button"
+      class="project-visual"
+      :aria-label="`View project: ${project.name}`"
+      aria-haspopup="dialog"
+      :aria-expanded="opened"
+      @click="$emit('open', project)"
+    >
+      <ProjectPreview :image="project.image" :name="project.name" />
+    </button>
     <div class="project-meta">
       <span>{{ project.category }}</span
       ><span>{{ project.year }}</span>
@@ -37,11 +38,7 @@ defineEmits<{ open: [project: Project] }>()
       </button>
     </h3>
     <p>{{ project.description }}</p>
-    <div class="tag-list">
-      <span v-for="technology in project.technologies" :key="technology" class="tag">{{
-        technology
-      }}</span>
-    </div>
+    <SkillTags :skills="project.technologies" class="project-card-skills" />
     <div class="project-card-actions">
       <ProjectLiveLink :project="project" />
     </div>

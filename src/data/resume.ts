@@ -30,14 +30,13 @@ export interface Project {
   name: string
   category: string
   year: string
-  theme: 'analytics' | 'commerce' | 'system'
   image?: { src: string; alt: string }
   media: ProjectMedia[]
   description: string
   role: string
   problem: string
   contribution: string
-  outcome: string
+  outcome?: string
   technologies: string[]
   liveUrl: string | null
   sourceUrl: string | null
@@ -50,11 +49,7 @@ export interface Credential {
   period: string
   description: string
   url?: string
-}
-
-export interface AdditionalSection {
-  title: string
-  items: { title: string; detail: string; url?: string }[]
+  sample?: boolean
 }
 
 export interface Resume {
@@ -68,306 +63,393 @@ export interface Resume {
   availability: string
   workPreference: string
   email: string
+  phone: { label: string; number: string | null; preferred?: boolean }
   photo: { src: string; alt: string; objectPosition: string }
-  links: { label: string; url: string | null; icon: 'github' | 'linkedin' }[]
+  links: { label: string; url: string | null; icon: 'github' | 'linkedin' | 'telegram' | 'globe' }[]
+  siteLanguages: { code: string; label: string; url: string | null; current?: boolean }[]
   summary: string
+  details?: { label: string; value: string }[]
   highlights: { value: string; label: string; detail: string }[]
   experience: Experience[]
   projects: Project[]
   skills: { title: string; description: string; items: string[] }[]
   education: Credential[]
   certifications: Credential[]
-  additional: AdditionalSection[]
+  teaching: (Experience & { focus: { title: string; description: string }[] })[]
   languages: { name: string; proficiency: string }[]
-  interests: string[]
 }
 
-// Personalize this file. All names, roles, projects, and results below are examples.
-// Put your portrait in public/images/ and set photo.src to '/images/your-photo.webp'.
-// Empty URLs are deliberately not rendered as links. Remove any optional array to hide it.
+// Imported from the supplied resume PDF. Bracketed values, empty URLs, and media
+// marked as placeholders still need information that the PDF did not provide.
 export const resume: Resume = {
   isTemplate: true,
-  name: 'Your Name',
-  initials: 'YN',
-  role: 'Frontend Developer',
-  tagline:
-    'I build websites and web apps with Vue and TypeScript. I care about clear layouts, fast pages, and the small details that make a product easy to use.',
-  location: '[City, Country]',
+  name: 'Alexander Kozyukov',
+  initials: 'AK',
+  role: 'Middle Frontend Developer',
+  tagline: 'I build web applications with Vue, Nuxt, and TypeScript, and mentor frontend students.',
+  location: 'Moscow, Russia',
   timezone: '[Time zone]',
   availability: 'Open to opportunities',
-  workPreference: 'Remote / Hybrid',
-  email: 'you@example.com',
-  photo: { src: '', alt: 'Portrait of Your Name', objectPosition: 'center 30%' },
+  workPreference: 'Remote · Full-time, part-time, or project work',
+  email: 'kozyuckov.alex@gmail.com',
+  phone: { label: '+7 (965) 696-90-66', number: '+79656969066', preferred: true },
+  photo: {
+    src: '/',
+    alt: 'Portrait of Alexander Kozyukov',
+    objectPosition: 'center 30%',
+  },
   links: [
-    { label: 'GitHub', url: null, icon: 'github' },
-    { label: 'LinkedIn', url: null, icon: 'linkedin' },
+    { label: 'GitHub', url: 'https://github.com/Sanwed/', icon: 'github' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/sanwed', icon: 'linkedin' },
+    { label: 'Telegram', url: 'https://t.me/AlexandrKozyuckov', icon: 'telegram' },
   ],
+  // Site navigation is independent of the spoken languages listed in the PDF.
+  siteLanguages: [{ code: 'en', label: 'English', url: '/frontend', current: true }],
   summary:
-    'Most of my work sits between design and development: turning Figma files into working screens, connecting APIs, and making sure the result works on a small phone as well as a big monitor. I like asking questions early, keeping components simple, and leaving the code a little easier for the next person to understand.',
+    'I am a Middle Frontend Developer with over two years of commercial experience, focused on Vue 3, Nuxt 3, and TypeScript. At QSOFT, I work across complex web applications for major clients, from an automotive marketplace built from scratch to redesigned customer accounts. My strongest experience is in e-commerce and EdTech. I am comfortable switching between project architectures, setting priorities, and collaborating with designers and backend developers. Alongside development, I mentor aspiring frontend developers at HTML Academy.',
+  details: [
+    { label: 'Full name', value: 'Kozyukov Alexander Vyacheslavovich' },
+    { label: 'Date of birth', value: '14 June 2005' },
+    { label: 'Gender', value: 'Male' },
+    { label: 'Citizenship', value: 'Russia' },
+    { label: 'Work authorization', value: 'Russia' },
+    { label: 'Desired salary', value: 'RUB 150,000' },
+    { label: 'Employment', value: 'Full-time, part-time, or project / one-off work' },
+    { label: 'Work format', value: 'Remote; Office; available for business trips' },
+    { label: 'Time zone', value: 'UTC+3 | MSK' },
+    { label: 'Current company website', value: 'qsoft.ru' },
+  ],
   highlights: [
-    {
-      value: '[X]+',
-      label: 'Years of experience',
-      detail: '',
-    },
-    { value: '[X]', label: 'Projects delivered', detail: '' },
-    { value: '[X]%', label: 'Performance improvement', detail: '' },
+    { value: '1.5+', label: 'Years of commercial experience', detail: '' },
+    { value: '5', label: 'Concurrent commercial projects', detail: '' },
   ],
   experience: [
     {
-      id: 'current-role',
-      role: 'Senior Frontend Developer',
-      company: '[Company name]',
-      logo: { src: '', alt: 'Company logo' },
-      period: '[2023] — Present',
-      location: '[Location]',
-      type: 'Full-time',
+      id: 'qsoft',
+      role: 'Middle Frontend Developer',
+      company: 'QSOFT',
+      logo: { src: '/images/qsoft_logo.svg', alt: 'QSOFT logo' },
+      period: 'December 2024 — March 2026',
+      location: 'Moscow, Russia',
+      type: 'Full time',
       current: true,
       description:
-        'Worked on a reporting product that helps small teams keep track of sales and customer activity. Owned the frontend for dashboards, account settings, and the shared component library.',
+        'Develop and maintain high-load web applications with Vue 3 Composition API, Nuxt 3, TypeScript, JavaScript, and Pinia. Work with major clients including KIA, BI-BI, Teamly, a SberTech intranet portal, and an automotive marketplace under NDA.',
       achievements: [
-        'Rebuilt the reporting tables with saved filters, shareable URLs, and clear loading and error states.',
-        'Made forms and dialogs work with a keyboard, then documented the patterns so the team could reuse them.',
-        'Added component tests around billing and account settings to catch regressions before a release.',
+        'Worked on five commercial projects simultaneously, bringing an average of 10–15 tasks per sprint through to release.',
+        'Built the frontend and architecture of an automotive marketplace from project initialization through final releases, including a catalog, filters, loan calculations, trade-in, a configurator, and backend and third-party API integrations. The project continued into ongoing support.',
+        'Rebuilt the KIA customer account after a redesign, rewriting the section’s codebase and improving usability and accessibility.',
+        'Fixed a substantial share of BI-BI release bugs and improved the customer-facing interface and admin experience.',
+        'Developed a corporate website frontend that improved the company’s presentation and attracted new client traffic.',
+        'Build cross-browser, semantic, accessible interfaces from Figma with HTML5, CSS3, Sass / SCSS, Tailwind, Shadcn, and PrimeVue.',
+        'Review and refactor code for performance and scalability, integrate APIs and libraries, write frontend documentation, and contribute to task planning and prioritization.',
+        'Write Vitest unit tests, configure GitLab CI/CD and Webpack / Vite builds, and apply SEO improvements.',
       ],
-      technologies: ['Vue.js', 'TypeScript', 'Nuxt', 'Vitest'],
-    },
-    {
-      id: 'previous-role',
-      role: 'Frontend Developer',
-      company: '[Company name]',
-      logo: { src: '', alt: 'Company logo' },
-      period: '[2021] — [2023]',
-      location: '[Location]',
-      type: 'Full-time',
-      description:
-        'Built customer-facing pages for an online shop, working with a designer and two backend developers. Took features from the first layout through testing and release.',
-      achievements: [
-        'Built product filters that kept their state when customers opened a product and went back to the results.',
-        'Split large pages into smaller bundles and resized product images to reduce unnecessary downloads.',
-        'Fixed checkout errors that were hard to understand and added tests for empty carts and failed payments.',
+      technologies: [
+        'Vue.js',
+        'Nuxt',
+        'TypeScript',
+        'JavaScript',
+        'Pinia',
+        'Tailwind',
+        'Vitest',
+        'GitLab',
       ],
-      technologies: ['JavaScript', 'Vue.js', 'CSS / Sass', 'REST APIs'],
     },
   ],
   projects: [
     {
-      id: 'orbit',
-      name: 'Orbit Analytics',
-      category: 'SaaS dashboard',
-      year: '[2025]',
-      theme: 'analytics',
+      id: 'kia-marketplace',
+      name: 'KIA Marketplace',
+      category: 'E-commerce',
+      year: '2025-2026',
+      image: {
+        src: '/images/projects/kia.png',
+        alt: 'KIA',
+      },
+      media: [
+        {
+          type: 'image',
+          src: '/images/projects/kia_1.png',
+          alt: 'Updated design and sections of personal account',
+          caption: 'Updated design of main page of personal account',
+          placeholder: true,
+        },
+        {
+          type: 'image',
+          src: '/images/projects/kia_2.png',
+          alt: 'Updated design and sections of personal account',
+          caption: 'Updated design of car detail page of personal account',
+          placeholder: true,
+        },
+        {
+          type: 'image',
+          src: '/images/projects/kia_3.png',
+          alt: 'Updated design and sections of personal account',
+          caption: 'Updated design of product page of personal account',
+          placeholder: true,
+        },
+        {
+          type: 'image',
+          src: '/images/projects/kia_4.png',
+          alt: 'Updated design and sections of personal account',
+          caption: 'Updated design of dealer page of personal account',
+          placeholder: true,
+        },
+        {
+          type: 'image',
+          src: '/images/projects/kia_5.png',
+          alt: 'Loan calculator modal window',
+          caption: 'Created new loan calculator modal',
+          placeholder: true,
+        },
+        {
+          type: 'image',
+          src: '/images/projects/kia_6.png',
+          alt: 'Service booking',
+          caption: 'Fully updated and redesigned Service Booking page',
+          placeholder: true,
+        },
+        {
+          type: 'image',
+          src: '/images/projects/kia_7.png',
+          alt: 'Collage of landing pages',
+          caption: 'These and a lot more new and redesigned landing pages',
+          placeholder: true,
+        },
+      ],
+      description:
+        'An automotive website featuring a vehicle catalog, model configurations, pricing, special offers, and dealer services.',
+      role: 'Frontend developer at QSOFT',
+      problem:
+        'The website required a complete redesign, improvements to the core page logic and UI kit, as well as ongoing maintenance and bug fixing.',
+      contribution:
+        'Resolved numerous client-facing issues, including visual bugs and logic errors, developed responsive layouts for new landing pages, redesigned the UI kit for interactive components, overhauled all Personal Account pages, and improved the functionality and design of the Service Booking section.',
+      technologies: ['Vue', 'Nuxt', 'JavaScript', 'Pinia', 'SCSS', 'Figma'],
+      liveUrl: 'https://www.kia.ru/',
+      sourceUrl: null,
+    },
+    {
+      id: 'kia',
+      name: 'KIA Customer Account',
+      category: 'Automotive · Customer portal',
+      year: '[Project year]',
       media: [
         {
           type: 'video',
           src: '/media/project-walkthrough.mp4',
           poster: '/media/project-walkthrough-poster.jpg',
-          caption: 'A quick walkthrough of Orbit Analytics',
+          caption: 'Project walkthrough placeholder',
           placeholder: true,
         },
         {
           type: 'image',
           src: '/media/project-desktop.svg',
-          alt: 'Desktop screenshot placeholder with a browser window and chart',
-          caption: 'The reporting dashboard',
+          alt: 'Desktop project screenshot placeholder',
+          caption: 'Desktop screenshot placeholder',
           placeholder: true,
         },
         {
           type: 'image',
           src: '/media/project-mobile.svg',
-          alt: 'Mobile screenshot placeholder with two phone layouts',
-          caption: 'Reports on a smaller screen',
+          alt: 'Mobile project screenshot placeholder',
+          caption: 'Mobile screenshot placeholder',
           placeholder: true,
         },
       ],
       description:
-        'A reporting dashboard with saved views, useful filters, and tables that work on smaller screens.',
-      role: 'Frontend developer · Worked with a designer and an API developer',
+        'A rebuilt customer account for KIA, implementing a redesign and improving the existing codebase.',
+      role: 'Frontend developer at QSOFT',
       problem:
-        'The team was exporting spreadsheets to answer routine questions. The existing dashboard had the data, but comparing time periods meant opening several pages and remembering the numbers.',
+        'The customer account needed to be updated after a redesign, including a rewrite of the section’s existing pages.',
       contribution:
-        'I built a comparison view with shared date filters and put the filter state in the URL. I also added keyboard navigation, empty states, and a table view for the chart data so the numbers were available without relying on color.',
+        'I implemented the redesigned customer account and rewrote and improved the codebase across its pages.',
       outcome:
-        'The result is a single view for comparing periods and sharing a report with a teammate. The main lesson was to agree on the meaning of each metric before designing the charts.',
-      technologies: ['Vue.js', 'TypeScript', 'Chart.js'],
-      // Replace example.com with the deployed project URL.
-      liveUrl: 'https://example.com/#orbit-analytics',
+        'The updated account improved the user experience and accessibility of the customer-facing section.',
+      technologies: ['[Frontend stack]'],
+      liveUrl: null,
+      sourceUrl: null,
+      skillEvidence: {
+        Accessibility:
+          'I improved accessibility while implementing the redesigned KIA customer account.',
+      },
+    },
+    {
+      id: 'learning-platform',
+      name: 'Online Learning Platform',
+      category: 'EdTech · Learning platform',
+      year: '2024',
+      media: [
+        {
+          type: 'video',
+          src: '/media/project-walkthrough.mp4',
+          poster: '/media/project-walkthrough-poster.jpg',
+          caption: 'Project walkthrough placeholder',
+          placeholder: true,
+        },
+        {
+          type: 'image',
+          src: '/media/project-desktop.svg',
+          alt: 'Desktop project screenshot placeholder',
+          caption: 'Desktop screenshot placeholder',
+          placeholder: true,
+        },
+        {
+          type: 'image',
+          src: '/media/project-mobile.svg',
+          alt: 'Mobile project screenshot placeholder',
+          caption: 'Mobile screenshot placeholder',
+          placeholder: true,
+        },
+      ],
+      description:
+        'A new version of an online learning platform, with responsive interfaces for mentors and students.',
+      role: 'Frontend developer at Online University',
+      problem:
+        'The new platform version needed an interactive interface that worked across devices and supported mentor–student interactions.',
+      contribution:
+        'I built and maintained components using Vue 3 Composition API, Nuxt 3, Pinia, JavaScript, and TypeScript. I translated Figma layouts into accessible interfaces, integrated backend APIs, and debugged critical issues after release.',
+      outcome:
+        'The updated interface improved mentor–student interactions across devices. Post-release fixes helped stabilize the platform.',
+      technologies: ['Vue.js', 'Nuxt', 'TypeScript', 'Pinia', 'CSS / Sass', 'REST APIs'],
+      liveUrl: null,
       sourceUrl: null,
       skillEvidence: {
         'Vue.js':
-          'I built the reporting views with shared date filters and saved the filter state in the URL.',
-        Accessibility:
-          'I added keyboard navigation and a table alternative so chart data could be read without relying on color.',
+          'I developed the learning platform with Vue 3 Composition API and reusable components.',
+        Nuxt: 'I built and maintained the learning platform using Nuxt 3.',
         'Responsive design':
-          'I built a reporting table that keeps the dashboard usable on smaller screens.',
-      },
-    },
-    {
-      id: 'forma',
-      name: 'Forma Store',
-      category: 'E-commerce experience',
-      year: '[2024]',
-      theme: 'commerce',
-      media: [
-        {
-          type: 'video',
-          src: '/media/project-walkthrough.mp4',
-          poster: '/media/project-walkthrough-poster.jpg',
-          caption: 'A quick walkthrough of Forma Store',
-          placeholder: true,
-        },
-        {
-          type: 'image',
-          src: '/media/project-desktop.svg',
-          alt: 'Desktop screenshot placeholder with a browser window and chart',
-          caption: 'Browsing the collection',
-          placeholder: true,
-        },
-        {
-          type: 'image',
-          src: '/media/project-mobile.svg',
-          alt: 'Mobile screenshot placeholder with two phone layouts',
-          caption: 'The mobile shopping experience',
-          placeholder: true,
-        },
-      ],
-      description:
-        'A small homewares store with quick product browsing and a straightforward mobile checkout.',
-      role: 'Frontend developer · Built with a freelance designer',
-      problem:
-        'On mobile, shoppers lost their filters after viewing a product. Checkout also showed a generic error whenever a payment failed, leaving people unsure whether they had been charged.',
-      contribution:
-        'I kept search and filters in the URL, added responsive product images, and built a cart that survives a page refresh. For checkout, I wrote clear messages for each payment state and made sure the form kept the details people had already entered.',
-      outcome:
-        'The finished flow lets shoppers move between results, products, and their cart without starting over. Testing failed payments was as useful as testing a successful order.',
-      technologies: ['Nuxt', 'Pinia', 'Stripe'],
-      liveUrl: 'https://example.com/#forma-store',
-      sourceUrl: null,
-      skillEvidence: {
-        Nuxt: 'I built the storefront in Nuxt, keeping product filters in the URL and the cart available after a refresh.',
-        Testing:
-          'I tested failed payment flows to check that errors were clear and checkout kept the details shoppers had entered.',
-        'Web performance':
-          'I added responsive product images to avoid downloading unnecessarily large assets on mobile.',
-      },
-    },
-    {
-      id: 'prism',
-      name: 'Prism UI',
-      category: 'Design system',
-      year: '[2024]',
-      theme: 'system',
-      media: [
-        {
-          type: 'video',
-          src: '/media/project-walkthrough.mp4',
-          poster: '/media/project-walkthrough-poster.jpg',
-          caption: 'A quick walkthrough of Prism UI',
-          placeholder: true,
-        },
-        {
-          type: 'image',
-          src: '/media/project-desktop.svg',
-          alt: 'Desktop screenshot placeholder with a browser window and chart',
-          caption: 'Components in a real screen',
-          placeholder: true,
-        },
-        {
-          type: 'image',
-          src: '/media/project-mobile.svg',
-          alt: 'Mobile screenshot placeholder with two phone layouts',
-          caption: 'Responsive component layouts',
-          placeholder: true,
-        },
-      ],
-      description:
-        'A Vue component library that gives forms, dialogs, and navigation a consistent starting point.',
-      role: 'Component library maintainer · Partnered with the product design team',
-      problem:
-        'Each feature had its own buttons and form fields. Fixing a validation or keyboard issue meant finding several versions of the same component and updating them separately.',
-      contribution:
-        'I started with the most repeated components, agreed on their states with the designer, and documented them in Storybook. The examples cover labels, errors, focus, and loading states, with tests for the interactions that are easy to break.',
-      outcome:
-        'A smaller shared set of components made fixes easier to apply across the product. Starting with real screens helped keep the API practical; a component only went into the library once it was useful in more than one place.',
-      technologies: ['Vue.js', 'Storybook', 'Figma'],
-      liveUrl: 'https://example.com/#prism-ui',
-      sourceUrl: null,
-      skillEvidence: {
-        'Vue.js':
-          'I built shared Vue components for repeated form fields, dialogs, and navigation patterns.',
+          'I implemented the new platform interface so mentors and students could use it across devices.',
         Accessibility:
-          'I documented labels, validation errors, and focus states so the team could reuse accessible interaction patterns.',
-        Testing:
-          'I added interaction tests for shared components to catch regressions in behavior that is easy to break.',
-        'Design systems':
-          'I turned repeated interface patterns into a shared component library documented in Storybook.',
+          'I created semantic, accessible, cross-browser layouts from the platform’s Figma designs.',
         Figma:
-          'I agreed component states with the product designer before building and documenting the shared library.',
+          'I translated Figma designs into the platform’s responsive HTML, CSS, and Sass layouts.',
       },
     },
   ],
   skills: [
     {
       title: 'Frontend engineering',
-      description: 'Components, routing, state, and the browser.',
-      items: ['JavaScript (ESNext)', 'TypeScript', 'Vue.js', 'Nuxt', 'HTML & CSS'],
+      description: 'Core stack: Vue 3 and Nuxt 3. Intermediate knowledge of React and Next.js.',
+      items: [
+        'JavaScript (ESNext)',
+        'TypeScript',
+        'Vue.js',
+        'Nuxt',
+        'React',
+        'Next.js',
+        'SSR',
+        'SPA',
+      ],
     },
     {
       title: 'Interface & interaction',
-      description: 'Layouts that work with a mouse, keyboard, or touch.',
-      items: ['Responsive design', 'Accessibility', 'Motion', 'Design systems', 'Figma'],
+      description: 'Responsive, semantic, accessible interfaces built from Figma designs.',
+      items: [
+        'HTML & CSS',
+        'CSS / Sass',
+        'Tailwind',
+        'BEM',
+        'Shadcn',
+        'PrimeVue',
+        'Figma',
+        'Responsive design',
+        'Accessibility',
+        'UI / UX',
+      ],
     },
     {
       title: 'Quality & delivery',
-      description: 'Testing changes and keeping pages fast.',
-      items: ['Testing', 'Vitest', 'Playwright', 'Git', 'CI / CD', 'Web performance'],
+      description: 'Code review, testing, build tooling, and production support.',
+      items: [
+        'Jest',
+        'Git',
+        'GitLab',
+        'CI / CD',
+        'Webpack',
+        'Vite',
+        'Code review',
+        'Web performance',
+        'SEO',
+      ],
     },
     {
-      title: 'Beyond the browser',
-      description: 'APIs, data, and getting a site online.',
-      items: ['Node.js', 'REST APIs', 'GraphQL', 'PostgreSQL', 'Vercel'],
+      title: 'Application architecture',
+      description: 'State management, backend integration, and complex business logic.',
+      items: ['Pinia', 'Vuex', 'REST APIs'],
     },
   ],
   education: [
     {
-      title: '[Degree or qualification]',
-      organization: '[University or institution]',
-      period: '[2017] — [2021]',
-      description: '',
+      title: 'Secondary education',
+      organization: 'ОГБПОУ ДТК',
+      period: '2026',
+      description: '[Program / specialization]',
+    },
+    {
+      title: 'Frontend Development with React',
+      organization: 'Netology',
+      period: '2025',
+      description: 'Frontend developer training focused on React.',
+    },
+    {
+      title: 'Frontend Developer Professional Program',
+      organization: 'HTML Academy',
+      period: '2023',
+      description: 'Professional training in frontend development.',
     },
   ],
   certifications: [
     {
-      title: '[Certification name]',
-      organization: '[Issuing organization]',
-      period: '[Year]',
-      description: '',
+      title: 'EF SET English Certificate',
+      organization: 'EF SET',
+      period: '2024',
+      description: 'English: B2 — Upper intermediate.',
+    },
+    {
+      title: 'Frontend Developer Professional Program',
+      organization: 'HTML Academy',
+      period: '2023',
+      description: 'Electronic certificate for the frontend developer program.',
     },
   ],
-  additional: [
+  teaching: [
     {
-      title: 'Open source & community',
-      items: [
+      id: 'html-academy',
+      role: 'Frontend Development Teacher & Mentor',
+      company: 'HTML Academy',
+      period: 'November 2024 — Present',
+      location: 'Saint Petersburg, Russia · Online',
+      type: '[Employment type]',
+      current: true,
+      description:
+        'Alongside commercial development, I mentor beginners in HTML, CSS, and JavaScript, helping them build maintainable code and complete their course projects.',
+      achievements: [
+        'Guided HTML and JavaScript students through project completion and successful final assessments.',
+        'Delivered dozens of individual and group calls and code reviews.',
+        'Helped students prepare for their final project presentations.',
+      ],
+      technologies: ['HTML & CSS', 'JavaScript', 'Code review'],
+      focus: [
         {
-          title: 'Open-source contributions',
-          detail: '',
+          title: 'Mentoring & lessons',
+          description:
+            'Support beginner developers learning HTML, CSS, and JavaScript through individual and group calls.',
         },
         {
-          title: 'Sharing what I learn',
-          detail: '',
+          title: 'Code review & feedback',
+          description: 'Review assignments and explain how to write clean, maintainable code.',
+        },
+        {
+          title: 'Student projects',
+          description:
+            'Assess final projects and help students prepare their work for the final presentation and successful completion.',
         },
       ],
     },
-    {
-      title: 'Recognition',
-      items: [
-        {
-          title: '[Award or professional membership]',
-          detail: '',
-        },
-      ],
-    },
   ],
-  languages: [{ name: '[Language]', proficiency: '[Proficiency level]' }],
-  interests: ['[A hobby you enjoy]', '[Something you are learning]'],
+  languages: [
+    { name: 'Russian', proficiency: 'Native' },
+    { name: 'English', proficiency: 'B2 — Upper intermediate' },
+  ],
 }

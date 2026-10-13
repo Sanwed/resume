@@ -9,6 +9,7 @@ import {
   useTemplateRef,
   watch,
 } from 'vue'
+import SkillTags from '@/components/SkillTags.vue'
 import { useDocumentVisibility, useResizeObserver } from '@vueuse/core'
 import {
   motion,
@@ -271,10 +272,15 @@ onBeforeUnmount(() => {
       </motion.div>
     </div>
     <ol class="mission-stops">
-      <li v-for="job in jobs" :key="job.id" class="experience-row">
+      <li
+        v-for="job in jobs"
+        :key="job.id"
+        class="experience-row"
+        :class="{ 'experience-current': job.current }"
+      >
         <div class="experience-period">
           <span>{{ job.period }}</span>
-          <span v-if="job.current" class="current-badge">CURRENT</span>
+          <span v-if="job.current" class="sr-only">Currently working here</span>
         </div>
         <RevealBlock class="experience-details">
           <article>
@@ -289,11 +295,7 @@ onBeforeUnmount(() => {
             <ul class="achievement-list">
               <li v-for="achievement in job.achievements" :key="achievement">{{ achievement }}</li>
             </ul>
-            <div class="tag-list">
-              <span v-for="technology in job.technologies" :key="technology" class="tag">{{
-                technology
-              }}</span>
-            </div>
+            <SkillTags :skills="job.technologies" class="experience-skills" />
           </article>
         </RevealBlock>
       </li>

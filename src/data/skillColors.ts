@@ -4,6 +4,8 @@ export type SkillColors = readonly [string, string]
 // The second color softens the marker glow; labels keep their own readable color.
 export const skillColors: Record<string, SkillColors> = {
   'JavaScript (ESNext)': ['#f0db4f', '#ffae42'],
+  JavaScript: ['#f0db4f', '#ffae42'],
+  'CSS / Sass': ['#cf649a', '#efa9ce'],
   TypeScript: ['#007acc', '#78c6ff'],
   'Vue.js': ['#41b883', '#90edba'],
   Nuxt: ['#00dc82', '#81f5bc'],
