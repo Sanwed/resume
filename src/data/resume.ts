@@ -9,6 +9,7 @@ export interface Experience {
   current?: boolean
   description: string
   achievements: string[]
+  responsibilities: string[]
   technologies: string[]
 }
 
@@ -29,7 +30,6 @@ export interface Project {
   id: string
   name: string
   category: string
-  year: string
   image?: { src: string; alt: string }
   media: ProjectMedia[]
   description: string
@@ -83,86 +83,90 @@ export interface Resume {
 // marked as placeholders still need information that the PDF did not provide.
 export const resume: Resume = {
   isTemplate: true,
-  name: 'Alexander Kozyukov',
+  name: 'Александр Козюков',
   initials: 'AK',
-  role: 'Middle Frontend Developer',
-  tagline: 'I build web applications with Vue, Nuxt, and TypeScript, and mentor frontend students.',
-  location: 'Moscow, Russia',
+  role: 'Middle Frontend Разработчик',
+  tagline: 'Я проектирую и разрабатываю проекты на Vue, Nuxt и TypeScript',
+  location: 'Москва, Россия',
   timezone: '[Time zone]',
-  availability: 'Open to opportunities',
+  availability: 'Открыт к предложениям',
   workPreference: 'Remote · Full-time, part-time, or project work',
   email: 'kozyuckov.alex@gmail.com',
   phone: { label: '+7 (965) 696-90-66', number: '+79656969066', preferred: true },
   photo: {
-    src: '/',
-    alt: 'Portrait of Alexander Kozyukov',
+    src: '/images/avatar.png',
+    alt: 'Фото Александра Козюкова',
     objectPosition: 'center 30%',
   },
   links: [
     { label: 'GitHub', url: 'https://github.com/Sanwed/', icon: 'github' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/sanwed', icon: 'linkedin' },
-    { label: 'Telegram', url: 'https://t.me/AlexandrKozyuckov', icon: 'telegram' },
+    { label: 'Telegram', url: 'https://t.me/alex__kozyukov', icon: 'telegram' },
   ],
   // Site navigation is independent of the spoken languages listed in the PDF.
-  siteLanguages: [{ code: 'en', label: 'English', url: '/frontend', current: true }],
+  siteLanguages: [
+    { code: 'рус', label: 'Русский', url: '/frontend', current: true },
+    { code: 'eng', label: 'English', url: null },
+  ],
   summary:
-    'I am a Middle Frontend Developer with over two years of commercial experience, focused on Vue 3, Nuxt 3, and TypeScript. At QSOFT, I work across complex web applications for major clients, from an automotive marketplace built from scratch to redesigned customer accounts. My strongest experience is in e-commerce and EdTech. I am comfortable switching between project architectures, setting priorities, and collaborating with designers and backend developers. Alongside development, I mentor aspiring frontend developers at HTML Academy.',
+    'Я Middle Frontend разработчик, имеющий 1.5 года опыта в коммерческой разработке. Основной стек — Vue 3, Nuxt 3-4 и TypeScript. <br><br> В QSOFT я работаю над сложными веб-приложениями для крупных клиентов: KIA, Би-Би, Teamly. Больше всего я работал в сфере Ecommerce. <br><br> Умею быстро адаптироваться к разным архитектурам проектов, расставлять приоритеты и эффективно взаимодействовать с дизайнерами и backend-разработчиками.',
   details: [
-    { label: 'Full name', value: 'Kozyukov Alexander Vyacheslavovich' },
-    { label: 'Date of birth', value: '14 June 2005' },
-    { label: 'Gender', value: 'Male' },
-    { label: 'Citizenship', value: 'Russia' },
-    { label: 'Work authorization', value: 'Russia' },
-    { label: 'Desired salary', value: 'RUB 150,000' },
-    { label: 'Employment', value: 'Full-time, part-time, or project / one-off work' },
-    { label: 'Work format', value: 'Remote; Office; available for business trips' },
-    { label: 'Time zone', value: 'UTC+3 | MSK' },
-    { label: 'Current company website', value: 'qsoft.ru' },
+    { label: 'Полное имя', value: 'Козюков Александр Вячеславович' },
+    { label: 'Дата рождения', value: '14 Июня 2005' },
+    { label: 'Пол', value: 'Мужской' },
+    { label: 'Гражданство', value: 'Россия' },
+    { label: 'Желаемая зарплата', value: '150 000 руб' },
+    { label: 'Вид занятости', value: 'Fulltime, part-time, or project/contract' },
+    { label: 'Формат работы', value: 'Удаленный, офисный, гибридный' },
+    { label: 'Часовой пояс', value: 'UTC+3 | MSK' },
   ],
   highlights: [
-    { value: '1.5+', label: 'Years of commercial experience', detail: '' },
-    { value: '5', label: 'Concurrent commercial projects', detail: '' },
+    { value: '1.5', label: 'Лет в коммерческой разработке', detail: '' },
+    { value: '5', label: 'Одновременных коммерческих проектов', detail: '' },
   ],
   experience: [
     {
       id: 'qsoft',
-      role: 'Middle Frontend Developer',
+      role: 'Frontend разработчик',
       company: 'QSOFT',
-      logo: { src: '/images/qsoft_logo.svg', alt: 'QSOFT logo' },
-      period: 'December 2024 — March 2026',
-      location: 'Moscow, Russia',
-      type: 'Full time',
-      current: true,
+      logo: { src: '/images/qsoft_logo.svg', alt: 'QSOFT логотип' },
+      period: 'Декабрь 2024 — Март 2026',
+      location: 'Москва, Россия',
+      type: 'Полная занятость',
       description:
-        'Develop and maintain high-load web applications with Vue 3 Composition API, Nuxt 3, TypeScript, JavaScript, and Pinia. Work with major clients including KIA, BI-BI, Teamly, a SberTech intranet portal, and an automotive marketplace under NDA.',
+        'Разработка и поддержка высоконагруженных веб-приложений с использованием Vue 3 Composition API, Nuxt 3, TypeScript и Pinia. Участие в проектах крупных заказчиков, включая KIA, Би-Би, Teamly, корпоративный интранет-портал СберТех, а также автомобильный маркетплейс под NDA.',
       achievements: [
-        'Worked on five commercial projects simultaneously, bringing an average of 10–15 tasks per sprint through to release.',
-        'Built the frontend and architecture of an automotive marketplace from project initialization through final releases, including a catalog, filters, loan calculations, trade-in, a configurator, and backend and third-party API integrations. The project continued into ongoing support.',
-        'Rebuilt the KIA customer account after a redesign, rewriting the section’s codebase and improving usability and accessibility.',
-        'Fixed a substantial share of BI-BI release bugs and improved the customer-facing interface and admin experience.',
-        'Developed a corporate website frontend that improved the company’s presentation and attracted new client traffic.',
-        'Build cross-browser, semantic, accessible interfaces from Figma with HTML5, CSS3, Sass / SCSS, Tailwind, Shadcn, and PrimeVue.',
-        'Review and refactor code for performance and scalability, integrate APIs and libraries, write frontend documentation, and contribute to task planning and prioritization.',
-        'Write Vitest unit tests, configure GitLab CI/CD and Webpack / Vite builds, and apply SEO improvements.',
+        'Одновременно разрабатывал 5 коммерческих проектов, успешно завершая все поставленные задачи.',
+        'Разработал Frontend архитектуру автомобильного маркетплейса с нуля до финальных релизов. Реализовал каталог, фильтры, расчёт кредита, Trade-in, конфигуратор, интеграции с backend и сторонними API. После запуска продолжил участвовать в развитии и поддержке проекта.',
+        'Провел полный редизайн и оптимизацию всех страниц личного кабинета KIA, улучшив удобство использования и доступность интерфейса.',
+        'Устранил все баги Би-Би, выявленные перед релизом, а также улучшил взаимодействие с пользовательским интерфейсом и административной панелью.',
+        'Разработал с нуля клиентскую часть нового сайта компании QSOFT (по новому дизайну, включая различные анимации), способствуя привлечению новых клиентов.',
+      ],
+      responsibilities: [
+        'Создаю кроссбраузерные, семантически корректные и доступные интерфейсы по макетам Figma с использованием HTML5, CSS3, SCSS, Tailwind',
+        'Провожу код-ревью и рефакторинг для повышения производительности и масштабируемости приложений. Интегрирую API и сторонние библиотеки, веду frontend-документацию, участвую в планировании и приоритизации задач.',
+        'Пишу unit-тесты на Vitest, а также занимаюсь SEO-оптимизацией.',
       ],
       technologies: [
-        'Vue.js',
-        'Nuxt',
+        'Vue 3',
+        'Nuxt 3',
         'TypeScript',
-        'JavaScript',
         'Pinia',
         'Tailwind',
         'Vitest',
         'GitLab',
+        'HTML',
+        'CSS',
+        'SCSS',
+        'JavaScript',
       ],
     },
   ],
   projects: [
     {
       id: 'kia-marketplace',
-      name: 'KIA Marketplace',
+      name: 'KIA автомаркетплейс',
       category: 'E-commerce',
-      year: '2025-2026',
       image: {
         src: '/images/projects/kia.png',
         alt: 'KIA',
@@ -171,160 +175,310 @@ export const resume: Resume = {
         {
           type: 'image',
           src: '/images/projects/kia_1.png',
-          alt: 'Updated design and sections of personal account',
-          caption: 'Updated design of main page of personal account',
+          alt: 'Полностью переработал UI и дизайн ЛК, обновил главная страница, добавил "истории" на сайт',
+          caption:
+            'Полностью переработал дизайн ЛК, обновил главная страница, добавил "истории" на сайт',
           placeholder: true,
         },
         {
           type: 'image',
           src: '/images/projects/kia_2.png',
-          alt: 'Updated design and sections of personal account',
-          caption: 'Updated design of car detail page of personal account',
+          alt: 'Переделал страницу просмотра имеющихся автомобилей',
+          caption: 'Переделал страницу просмотра имеющихся автомобилей',
           placeholder: true,
         },
         {
           type: 'image',
           src: '/images/projects/kia_3.png',
-          alt: 'Updated design and sections of personal account',
-          caption: 'Updated design of product page of personal account',
+          alt: 'Улучшил дизайн страницы разводящей и детальных страниц заказов',
+          caption: 'Улучшил дизайн страницы разводящей и детальных страниц заказов',
           placeholder: true,
         },
         {
           type: 'image',
           src: '/images/projects/kia_4.png',
-          alt: 'Updated design and sections of personal account',
-          caption: 'Updated design of dealer page of personal account',
+          alt: 'Обновил дизайн страницы дилеров ЛК',
+          caption: 'Обновил дизайн страницы дилеров ЛК',
           placeholder: true,
         },
         {
           type: 'image',
           src: '/images/projects/kia_5.png',
-          alt: 'Loan calculator modal window',
-          caption: 'Created new loan calculator modal',
+          alt: 'Разработал быстрый и продвинутый расчет автокредита',
+          caption: 'Разработал быстрый и продвинутый расчет автокредита',
           placeholder: true,
         },
         {
           type: 'image',
           src: '/images/projects/kia_6.png',
-          alt: 'Service booking',
-          caption: 'Fully updated and redesigned Service Booking page',
+          alt: 'Улучшил дизайн и сделал проще и удобнее страницу Онлайн-запись на сервис',
+          caption: 'Улучшил дизайн и сделал проще и удобнее страницу Онлайн-запись на сервис',
           placeholder: true,
         },
         {
           type: 'image',
           src: '/images/projects/kia_7.png',
-          alt: 'Collage of landing pages',
-          caption: 'These and a lot more new and redesigned landing pages',
+          alt: 'Сверстал и обновил дизайн более 10 лендинг-страниц',
+          caption: 'Сверстал и обновил дизайн более 10 лендинг-страниц',
           placeholder: true,
         },
       ],
       description:
-        'An automotive website featuring a vehicle catalog, model configurations, pricing, special offers, and dealer services.',
-      role: 'Frontend developer at QSOFT',
+        'Автомобильный сайт с каталогом автомобилей, конфигураторами моделей, ценами, специальными предложениями и сервисами для поиска и взаимодействия с дилерами.',
+      role: 'Frontend разработчик | QSOFT',
       problem:
-        'The website required a complete redesign, improvements to the core page logic and UI kit, as well as ongoing maintenance and bug fixing.',
+        'Требовался полный редизайн сайта, улучшение логики ключевых страниц и UI Kit, а также дальнейшая техническая поддержка и исправление ошибок.',
       contribution:
-        'Resolved numerous client-facing issues, including visual bugs and logic errors, developed responsive layouts for new landing pages, redesigned the UI kit for interactive components, overhauled all Personal Account pages, and improved the functionality and design of the Service Booking section.',
-      technologies: ['Vue', 'Nuxt', 'JavaScript', 'Pinia', 'SCSS', 'Figma'],
+        'Устранил многочисленные проблемы, с которыми сталкивались пользователи, включая визуальные дефекты и ошибки бизнес-логики. Разрабатывал адаптивную верстку новых лендингов, переработал UI-kit интерактивных компонентов, полностью обновил все страницы Личного кабинета, а также улучшил функциональность и дизайн раздела Запись на сервис.',
+      technologies: ['Vue', 'JavaScript', 'Pinia', 'SCSS', 'Figma', 'GitLab', 'HTML'],
       liveUrl: 'https://www.kia.ru/',
       sourceUrl: null,
     },
     {
-      id: 'kia',
-      name: 'KIA Customer Account',
-      category: 'Automotive · Customer portal',
-      year: '[Project year]',
+      id: 'moskvich',
+      name: 'Москвич автомаркетплейс',
+      category: 'E-commerce',
+      image: {
+        src: '/images/projects/moskvich.png',
+        alt: 'Moskvich',
+      },
       media: [
         {
           type: 'video',
-          src: '/media/project-walkthrough.mp4',
-          poster: '/media/project-walkthrough-poster.jpg',
-          caption: 'Project walkthrough placeholder',
+          src: '/images/projects/moskvich_1.mp4',
+          caption: 'Реализовал продуктовые анимированные страницы моделей',
+          placeholder: true,
+        },
+        {
+          type: 'video',
+          src: '/images/projects/moskvich_2.mp4',
+          caption:
+            'Реализовал сложный функционал вкладок с функционалом тест-драйва, конфигуратора, трейд-ин и кредитного калькулятора с сохранением состояния',
           placeholder: true,
         },
         {
           type: 'image',
-          src: '/media/project-desktop.svg',
-          alt: 'Desktop project screenshot placeholder',
-          caption: 'Desktop screenshot placeholder',
+          src: '/images/projects/moskvich_3.png',
+          alt: 'Разработал каталог с сортировкой и фильтрами автомобилей',
+          caption: 'Разработал каталог с сортировкой и фильтрами автомобилей',
           placeholder: true,
         },
         {
           type: 'image',
-          src: '/media/project-mobile.svg',
-          alt: 'Mobile project screenshot placeholder',
-          caption: 'Mobile screenshot placeholder',
+          src: '/images/projects/moskvich_4.png',
+          alt: 'Разработал каталог с сортировкой и фильтрами автомобилей',
+          caption: 'Разработал каталог с сортировкой и фильтрами автомобилей',
+          placeholder: true,
+        },
+        {
+          type: 'image',
+          src: '/images/projects/moskvich_5.png',
+          alt: 'Создал детальную страницу автомобиля с просмотром 360 экстерьера и панорамой интерьера',
+          caption:
+            'Создал детальную страницу автомобиля с просмотром 360 экстерьера и панорамой интерьера',
+          placeholder: true,
+        },
+        {
+          type: 'image',
+          src: '/images/projects/moskvich_6.png',
+          alt: 'Добавил карту дилеров с помощью API Яндекс карт',
+          caption: 'Добавил карту дилеров с помощью API Яндекс карт',
+          placeholder: true,
+        },
+        {
+          type: 'video',
+          src: '/images/projects/moskvich_7.mp4',
+          caption: 'Разработал функционал пошагового конфигуратора с сохранением состояния',
+          placeholder: true,
+        },
+        {
+          type: 'video',
+          src: '/images/projects/moskvich_8.mp4',
+          caption: 'С нуля создал функционал пошагового расчета автокредита',
+          placeholder: true,
+        },
+        {
+          type: 'image',
+          src: '/images/projects/moskvich_9.png',
+          alt: 'Разработал все остальные страницы веб-сайта: более 10 лендингов с анимациями и все функциональные страницы',
+          caption:
+            'Разработал все остальные страницы веб-сайта: более 10 лендингов с анимациями и все функциональные страницы',
           placeholder: true,
         },
       ],
       description:
-        'A rebuilt customer account for KIA, implementing a redesign and improving the existing codebase.',
-      role: 'Frontend developer at QSOFT',
+        'Официальный сайт бренда «Москвич» с каталогом автомобилей, конфигуратор, трейд-ин, запись на тест-драйв и кредитный калькулятор',
+      role: 'Frontend разработчик | QSOFT',
       problem:
-        'The customer account needed to be updated after a redesign, including a rewrite of the section’s existing pages.',
+        'Требовалось разработать новый сайт с обновленным дизайном под новую линейку моделей "Москвич"',
       contribution:
-        'I implemented the redesigned customer account and rewrote and improved the codebase across its pages.',
-      outcome:
-        'The updated account improved the user experience and accessibility of the customer-facing section.',
-      technologies: ['[Frontend stack]'],
-      liveUrl: null,
+        'С нуля разработал frontend-архитектуру веб-сайта, создал все UI-компоненты, сверстал все лендинг-страницы, реализовал каталог и работу фильтров и сортировки, проработал и реализовал бизнез логику функциональных компонентов: Запись на тест-драйв, расчет трейд-ина, конфигуратор, расчет автокредита, внедрил API Яндекс карт для работы с дилерами по всей России',
+      technologies: [
+        'Nuxt 3',
+        'Vue',
+        'TypeScript',
+        'Pinia',
+        'Tailwind',
+        'Shadcn UI',
+        'Figma',
+        'GitLab',
+        'Zod',
+      ],
+      liveUrl: 'https://moskvich-m.ru',
       sourceUrl: null,
-      skillEvidence: {
-        Accessibility:
-          'I improved accessibility while implementing the redesigned KIA customer account.',
-      },
     },
     {
-      id: 'learning-platform',
-      name: 'Online Learning Platform',
-      category: 'EdTech · Learning platform',
-      year: '2024',
+      id: 'bibi',
+      name: 'БИ-БИ',
+      category: 'Ecommerce',
+      image: {
+        src: '/images/projects/bibi.png',
+        alt: 'БИ-БИ',
+      },
       media: [
         {
-          type: 'video',
-          src: '/media/project-walkthrough.mp4',
-          poster: '/media/project-walkthrough-poster.jpg',
-          caption: 'Project walkthrough placeholder',
+          type: 'image',
+          src: '/images/projects/bibi_1.png',
+          alt: 'Разработал удобную систему поиска по разным параметрам: vin-номер, артикул, название, категория',
+          caption:
+            'Разработал удобную систему поиска по разным параметрам: vin-номер, артикул, название, категория',
           placeholder: true,
         },
         {
           type: 'image',
-          src: '/media/project-desktop.svg',
-          alt: 'Desktop project screenshot placeholder',
-          caption: 'Desktop screenshot placeholder',
+          src: '/images/projects/bibi_2.png',
+          alt: 'Реализовал удобный поиск необходимой детали с помощью наглядной схемы',
+          caption: 'Реализовал удобный поиск необходимой детали с помощью наглядной схемы',
           placeholder: true,
         },
         {
           type: 'image',
-          src: '/media/project-mobile.svg',
-          alt: 'Mobile project screenshot placeholder',
-          caption: 'Mobile screenshot placeholder',
+          src: '/images/projects/bibi_3.png',
+          alt: 'Обновил и улучшил модальное окно выбора города и магазина/ПВЗ с помощью карты или списка',
+          caption:
+            'Обновил и улучшил модальное окно выбора города и магазина/ПВЗ с помощью карты или списка',
+          placeholder: true,
+        },
+        {
+          type: 'image',
+          src: '/images/projects/bibi_4.png',
+          alt: 'Исправил множество других мелких визуальных и функциональных багов',
+          caption: 'Исправил множество других мелких визуальных и функциональных багов',
           placeholder: true,
         },
       ],
       description:
-        'A new version of an online learning platform, with responsive interfaces for mentors and students.',
-      role: 'Frontend developer at Online University',
+        'Интернет-магазин автомобильных товаров и запчастей БИ-БИ с каталогом автозапчастей для отечественных и иностранных автомобилей, маслами, шинами, дисками, автоаксессуарами, инструментами и автохимией, а также сервисами подбора товаров по автомобилю и VIN.',
+      role: 'Frontend разработчик | QSOFT',
       problem:
-        'The new platform version needed an interactive interface that worked across devices and supported mentor–student interactions.',
+        'Разработать новую версию сайта с новым дизайном и улучшенным функционалом для привлечения новых клиентов и улучшения пользовательского опыта',
       contribution:
-        'I built and maintained components using Vue 3 Composition API, Nuxt 3, Pinia, JavaScript, and TypeScript. I translated Figma layouts into accessible interfaces, integrated backend APIs, and debugged critical issues after release.',
-      outcome:
-        'The updated interface improved mentor–student interactions across devices. Post-release fixes helped stabilize the platform.',
-      technologies: ['Vue.js', 'Nuxt', 'TypeScript', 'Pinia', 'CSS / Sass', 'REST APIs'],
-      liveUrl: null,
+        'Подключился к проекту на середине его реализации. Доработал умную систему поиска по артикулу, коду, категории, вин-номеру и прочим параметрам. Разработал клиентскую часть схемы для более удобного и легкого поиска запчастей, сверстал модальное окно выбора города и магазина с использованием API Яндекс карт',
+      technologies: ['Nuxt 3', 'Vue', 'TypeScript', 'Pinia', 'SCSS', 'PrimeVue', 'Zod'],
+      liveUrl: 'https://bi-bi.ru/',
       sourceUrl: null,
-      skillEvidence: {
-        'Vue.js':
-          'I developed the learning platform with Vue 3 Composition API and reusable components.',
-        Nuxt: 'I built and maintained the learning platform using Nuxt 3.',
-        'Responsive design':
-          'I implemented the new platform interface so mentors and students could use it across devices.',
-        Accessibility:
-          'I created semantic, accessible, cross-browser layouts from the platform’s Figma designs.',
-        Figma:
-          'I translated Figma designs into the platform’s responsive HTML, CSS, and Sass layouts.',
+    },
+    {
+      id: 'resumai',
+      name: 'ResumAI',
+      category: 'AI SaaS',
+      image: {
+        src: '/images/projects/resumai.png',
+        alt: 'ResumAI',
       },
+      media: [
+        {
+          type: 'image',
+          src: '/images/projects/resumai_1.png',
+          alt: 'Сверстал лендинг страницу, описывающую работу сайта и привлекающую новых клиентов',
+          caption:
+            'Сверстал лендинг страницу, описывающую работу сайта и привлекающую новых клиентов',
+          placeholder: true,
+        },
+        {
+          type: 'image',
+          src: '/images/projects/resumai_2.png',
+          alt: 'Создал все необходимые юридические страницы с удобной навигацией с помощью nuxt/content модуля',
+          caption:
+            'Создал все необходимые юридические страницы с удобной навигацией с помощью nuxt/content модуля',
+          placeholder: true,
+        },
+        {
+          type: 'image',
+          src: '/images/projects/resumai_3.png',
+          alt: 'Добавил форму регистрации/авторизации разными методами (почти, соц-сети) с помощью BetterAuth',
+          caption:
+            'Добавил форму регистрации/авторизации разными методами (почта, соц-сети) с помощью BetterAuth',
+          placeholder: true,
+        },
+        {
+          type: 'image',
+          src: '/images/projects/resumai_4.png',
+          alt: 'Разработал интерфейс дашборда для анализа резюме: создание проектов, добавление текста вакансии, загрузка и управление файлами, результаты обработанных файлов, обработка ошибок',
+          caption:
+            'Разработал интерфейс дашборда для анализа резюме: создание проектов, добавление текста вакансии, загрузка и управление файлами, результаты обработанных файлов, обработка ошибок',
+          placeholder: true,
+        },
+        {
+          type: 'image',
+          src: '/images/projects/resumai_5.png',
+          alt: 'Разработал интерфейс дашборда для анализа резюме: создание проектов, добавление текста вакансии, загрузка и управление файлами, результаты обработанных файлов, обработка ошибок',
+          caption:
+            'Разработал интерфейс дашборда для анализа резюме: создание проектов, добавление текста вакансии, загрузка и управление файлами, результаты обработанных файлов, обработка ошибок',
+          placeholder: true,
+        },
+        {
+          type: 'image',
+          src: '/images/projects/resumai_6.png',
+          alt: 'Добавил систему уведомлений при получение результатов анализов',
+          caption: 'Добавил систему уведомлений при получение результатов анализов',
+          placeholder: true,
+        },
+        {
+          type: 'image',
+          src: '/images/projects/resumai_7.png',
+          alt: 'Реализовал возможность редактировать имя, почту, аватар аккаунта, а также способы входа и удаление аккаунта',
+          caption:
+            'Реализовал возможность редактировать имя, почту, аватар аккаунта, а также способы входа и удаление аккаунта',
+          placeholder: true,
+        },
+        {
+          type: 'image',
+          src: '/images/projects/resumai_8.png',
+          alt: 'Сверстал страницу покупки токенов и интегрировал Stripe для совершения транзакций',
+          caption:
+            'Сверстал страницу покупки токенов и интегрировал Stripe для совершения транзакций',
+          placeholder: true,
+        },
+        {
+          type: 'image',
+          src: '/images/projects/resumai_9.png',
+          alt: 'Добавил возможность сброса пароля для восстановления доступа к аккаунту',
+          caption: 'Добавил возможность сброса пароля для восстановления доступа к аккаунту',
+          placeholder: true,
+        },
+      ],
+      liveUrl: 'https://resumai-hr.vercel.app/',
+      sourceUrl: '',
+      description:
+        'Личный проект. Веб-приложение ResumAI для рекрутеров и соискателей: создание проектов по вакансиям, загрузка и управление резюме, автоматический анализ кандидатов с помощью ИИ и экспорт результатов в PDF или CSV. Сервис также включает управление аккаунтом и тарифами с оплатой через Stripe.',
+      role: 'Fullstack разработчик',
+      problem:
+        'Разработать удобное и простое веб-приложение для быстрой проверки большого количества резюме под конкретную вакансию с помощью ИИ. Добавить систему токенов для совершения операций.',
+      contribution:
+        'С нуля создал frontend и backend структуры веб-приложения. Сверстал все страницы и разработал функциональные модули. Использовал Claude API в качестве ИИ-агента, добавил возможно отслеживать прогресс в формате реального времени и выполнение задач на фоне с помощью Inngest. Разработал многофункциональную регистрацию/авторизацию с помощью BetterAuth. Создал систему оповещений внутри приложения. Внедрил простую систему покупки токенов с помощью Stripe. Добавил светлую и темную тему сайта.',
+      technologies: [
+        'Nuxt 4',
+        'Vue 3',
+        'TypeScript',
+        'Tailwind',
+        'Prisma ORM',
+        'Nuxt UI',
+        'Zod',
+        'Stripe',
+        'Inngest',
+        'AI SDK',
+      ],
     },
   ],
   skills: [
@@ -449,7 +603,7 @@ export const resume: Resume = {
     },
   ],
   languages: [
-    { name: 'Russian', proficiency: 'Native' },
+    { name: 'Русский', proficiency: 'Родной' },
     { name: 'English', proficiency: 'B2 — Upper intermediate' },
   ],
 }

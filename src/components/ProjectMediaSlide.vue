@@ -15,7 +15,7 @@ watch(
     else {
       element.muted = true
       // Native controls remain available if the browser blocks autoplay.
-      void element.play().catch(() => {})
+      void element.play().catch(() => { })
     }
   },
   { flush: 'post' },
@@ -28,36 +28,11 @@ onBeforeUnmount(() => video.value?.pause())
     <IconGlyph name="layers" :size="32" />
     <p>This {{ media.type }} couldn’t load.</p>
   </div>
-  <video
-    v-else-if="media.type === 'video'"
-    ref="video"
-    :src="media.src"
-    :poster="media.poster"
-    :aria-label="media.caption"
-    :autoplay="active && autoplay"
-    muted
-    loop
-    playsinline
-    controls
-    preload="metadata"
-    @error="failed = true"
-  >
-    <track
-      v-if="media.captions"
-      kind="captions"
-      :src="media.captions.src"
-      :srclang="media.captions.language"
-      :label="media.captions.label"
-      default
-    />
+  <video v-else-if="media.type === 'video'" ref="video" :src="media.src" :poster="media.poster"
+    :aria-label="media.caption" :autoplay="active && autoplay" muted loop playsinline controls preload="metadata"
+    @error="failed = true">
+    <track v-if="media.captions" kind="captions" :src="media.captions.src" :srclang="media.captions.language"
+      :label="media.captions.label" default />
   </video>
-  <img
-    v-else
-    :src="media.src"
-    :alt="media.alt"
-    width="1280"
-    height="720"
-    draggable="false"
-    @error="failed = true"
-  />
+  <img v-else :src="media.src" :alt="media.alt" width="1280" height="720" draggable="false" @error="failed = true" />
 </template>

@@ -156,114 +156,50 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div
-    ref="timeline"
-    class="experience-timeline mission-timeline"
-    :class="{ 'mission-running': running }"
-  >
+  <div ref="timeline" class="experience-timeline mission-timeline" :class="{ 'mission-running': running }">
     <div ref="lane" class="mission-flight-lane" aria-hidden="true">
       <svg class="mission-map" :viewBox="`0 0 ${size.width} ${size.height}`" fill="none">
         <path :d="route" class="mission-route-base" />
         <path :d="route" class="mission-route-dashes" />
-        <motion.path
-          :d="route"
-          pathLength="1"
-          class="mission-route-glow"
-          :style="{ strokeDashoffset: routeOffset }"
-        />
-        <motion.path
-          :d="route"
-          pathLength="1"
-          class="mission-route-lit"
-          :style="{ strokeDashoffset: routeOffset }"
-        />
-        <g
-          v-for="(stop, index) in waypoints"
-          :key="jobs[index]?.id"
-          class="mission-waypoint"
-          :class="{
-            'waypoint-reached': index <= activeStop,
-            'waypoint-active': index === activeStop,
-          }"
-          :transform="`translate(${stop.x} ${stop.y})`"
-        >
-          <path
-            v-if="!compact"
-            :d="`M 28 0 H ${size.width - stop.x - 4}`"
-            class="mission-connector"
-          />
-          <rect
-            class="mission-ripple"
-            :x="compact ? -17 : -30"
-            :y="compact ? -17 : -30"
-            :width="compact ? 34 : 60"
-            :height="compact ? 34 : 60"
-            :rx="compact ? 9 : 14"
-          />
+        <motion.path :d="route" pathLength="1" class="mission-route-glow" :style="{ strokeDashoffset: routeOffset }" />
+        <motion.path :d="route" pathLength="1" class="mission-route-lit" :style="{ strokeDashoffset: routeOffset }" />
+        <g v-for="(stop, index) in waypoints" :key="jobs[index]?.id" class="mission-waypoint" :class="{
+          'waypoint-reached': index <= activeStop,
+          'waypoint-active': index === activeStop,
+        }" :transform="`translate(${stop.x} ${stop.y})`">
+          <path v-if="!compact" :d="`M 28 0 H ${size.width - stop.x - 4}`" class="mission-connector" />
+          <rect class="mission-ripple" :x="compact ? -17 : -30" :y="compact ? -17 : -30" :width="compact ? 34 : 60"
+            :height="compact ? 34 : 60" :rx="compact ? 9 : 14" />
         </g>
       </svg>
-      <div
-        v-for="(stop, index) in waypoints"
-        :key="jobs[index]?.id"
-        class="mission-company-logo"
-        :class="{ 'company-logo-reached': index <= activeStop }"
-        :style="{ left: `${stop.x}px`, top: `${stop.y}px` }"
-      >
-        <img
-          v-if="jobs[index]?.logo?.src && !failedLogos.has(jobs[index]!.id)"
-          :src="jobs[index]!.logo!.src"
-          :alt="jobs[index]!.logo!.alt"
-          width="54"
-          height="54"
-          loading="lazy"
-          @error="failedLogos.add(jobs[index]!.id)"
-        />
+      <div v-for="(stop, index) in waypoints" :key="jobs[index]?.id" class="mission-company-logo"
+        :class="{ 'company-logo-reached': index <= activeStop }" :style="{ left: `${stop.x}px`, top: `${stop.y}px` }">
+        <img v-if="jobs[index]?.logo?.src && !failedLogos.has(jobs[index]!.id)" :src="jobs[index]!.logo!.src"
+          :alt="jobs[index]!.logo!.alt" width="54" height="54" loading="lazy"
+          @error="failedLogos.add(jobs[index]!.id)" />
         <span v-else class="company-logo-placeholder">
           <IconGlyph name="building" :size="22" />
           <span>Logo</span>
         </span>
       </div>
-      <motion.div
-        v-if="route"
-        class="mission-craft"
-        :style="{ x: craftX, y: craftY, rotate: craftHeading }"
-      >
+      <motion.div v-if="route" class="mission-craft" :style="{ x: craftX, y: craftY, rotate: craftHeading }">
         <div class="mission-craft-body">
           <div class="mission-exhaust" />
           <svg viewBox="0 0 48 64" class="mission-spacecraft" fill="none">
             <defs>
-              <linearGradient
-                :id="`${id}-hull`"
-                x1="10"
-                x2="36"
-                y1="16"
-                y2="44"
-                gradientUnits="userSpaceOnUse"
-              >
+              <linearGradient :id="`${id}-hull`" x1="10" x2="36" y1="16" y2="44" gradientUnits="userSpaceOnUse">
                 <stop stop-color="#fff5ff" />
                 <stop offset=".45" stop-color="#c6c9df" />
                 <stop offset="1" stop-color="#6d6d91" />
               </linearGradient>
             </defs>
-            <path
-              d="M18 25 5 46 6 53 20 47M30 25 43 46 42 53 28 47"
-              fill="#8d80ad"
-              stroke="#dacbed"
-              stroke-width=".8"
-            />
-            <path
-              d="M24 4C17 12 15 27 17 45L20 53H28L31 45C33 27 31 12 24 4Z"
-              :fill="`url(#${id}-hull)`"
-              stroke="#f2e9ff"
-              stroke-width=".8"
-            />
+            <path d="M18 25 5 46 6 53 20 47M30 25 43 46 42 53 28 47" fill="#8d80ad" stroke="#dacbed"
+              stroke-width=".8" />
+            <path d="M24 4C17 12 15 27 17 45L20 53H28L31 45C33 27 31 12 24 4Z" :fill="`url(#${id}-hull)`"
+              stroke="#f2e9ff" stroke-width=".8" />
             <path d="M24 7V49" stroke="#ffffff" opacity=".4" />
-            <path
-              d="M20 25C20 20 22 17 24 16 26 17 28 20 28 25L27 31H21Z"
-              fill="#223447"
-              stroke="#a6e0e9"
-              stroke-width="1.2"
-            />
+            <path d="M20 25C20 20 22 17 24 16 26 17 28 20 28 25L27 31H21Z" fill="#223447" stroke="#a6e0e9"
+              stroke-width="1.2" />
             <path d="M21 25V22C21 20 22 19 23 18" stroke="#d8fbff" stroke-linecap="round" />
             <path d="M19 42H29M20 49H28" stroke="#695f7b" />
             <path d="M21 54H27L29 58H19Z" fill="#615475" stroke="#bda9d8" />
@@ -272,12 +208,7 @@ onBeforeUnmount(() => {
       </motion.div>
     </div>
     <ol class="mission-stops">
-      <li
-        v-for="job in jobs"
-        :key="job.id"
-        class="experience-row"
-        :class="{ 'experience-current': job.current }"
-      >
+      <li v-for="job in jobs" :key="job.id" class="experience-row" :class="{ 'experience-current': job.current }">
         <div class="experience-period">
           <span>{{ job.period }}</span>
           <span v-if="job.current" class="sr-only">Currently working here</span>
@@ -292,8 +223,13 @@ onBeforeUnmount(() => {
               {{ job.company }}<span>·</span><span>{{ job.location }}</span>
             </div>
             <p class="experience-description">{{ job.description }}</p>
+            <p class="experience-subtitle">Достижения</p>
             <ul class="achievement-list">
               <li v-for="achievement in job.achievements" :key="achievement">{{ achievement }}</li>
+            </ul>
+            <p class="experience-subtitle">Обязанности</p>
+            <ul class="achievement-list">
+              <li v-for="res in job.responsibilities" :key="res">{{ res }}</li>
             </ul>
             <SkillTags :skills="job.technologies" class="experience-skills" />
           </article>
@@ -308,11 +244,13 @@ onBeforeUnmount(() => {
   --flight-lane: clamp(180px, 23vw, 265px);
   --flight-gap: 54px;
 }
+
 .mission-stops {
   list-style: none;
   padding: 0;
   margin: 0;
 }
+
 .mission-timeline .experience-row {
   position: relative;
   grid-template-columns: var(--flight-lane) minmax(0, 1fr);
@@ -320,9 +258,11 @@ onBeforeUnmount(() => {
   padding-left: 0;
   padding-bottom: 64px;
 }
+
 .mission-timeline .experience-row:last-child {
   padding-bottom: 0;
 }
+
 .mission-timeline .experience-period {
   padding-left: 0;
   align-self: start;
@@ -332,6 +272,7 @@ onBeforeUnmount(() => {
   font-size: 13px;
   color: var(--soft);
 }
+
 .mission-flight-lane {
   position: absolute;
   isolation: isolate;
@@ -341,20 +282,24 @@ onBeforeUnmount(() => {
   width: var(--flight-lane);
   pointer-events: none;
 }
+
 .mission-map {
   width: 100%;
   height: 100%;
   overflow: visible;
 }
+
 .mission-route-base {
   stroke: #9a86bb40;
   stroke-width: 1;
 }
+
 .mission-route-dashes {
   stroke: #bca5d975;
   stroke-width: 1;
   stroke-dasharray: 2 10;
 }
+
 .mission-route-lit,
 .mission-route-glow {
   stroke: #cfb9f5;
@@ -362,17 +307,20 @@ onBeforeUnmount(() => {
   stroke-dasharray: 1 1;
   stroke-linecap: round;
 }
+
 .mission-route-glow {
   stroke-width: 7;
   opacity: 0.22;
   filter: blur(4px);
 }
+
 .mission-connector {
   stroke: #756288;
   stroke-width: 1;
   stroke-dasharray: 2 6;
   opacity: 0.5;
 }
+
 .mission-company-logo {
   position: absolute;
   z-index: 2;
@@ -386,6 +334,7 @@ onBeforeUnmount(() => {
   background: #171421;
   color: #d6c9e9;
 }
+
 .mission-company-logo img {
   width: 100%;
   height: 100%;
@@ -393,6 +342,7 @@ onBeforeUnmount(() => {
   padding: 8px;
   border-radius: inherit;
 }
+
 .company-logo-placeholder {
   display: grid;
   justify-items: center;
@@ -400,23 +350,28 @@ onBeforeUnmount(() => {
   font-size: 11px;
   line-height: 1.3;
 }
+
 .company-logo-reached {
   border-color: #cbbdf8;
   box-shadow: 0 0 22px #b598f12b;
 }
+
 .mission-ripple {
   stroke: #cbbdf8;
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
 }
+
 .waypoint-reached .mission-connector {
   stroke: #cbbdf8;
   opacity: 0.85;
 }
+
 .mission-running .waypoint-active .mission-ripple {
   animation: mission-signal 3s ease-out infinite;
 }
+
 .mission-craft {
   position: absolute;
   z-index: 1;
@@ -425,20 +380,24 @@ onBeforeUnmount(() => {
   width: 0;
   height: 0;
 }
+
 .mission-running .mission-craft {
   will-change: transform;
 }
+
 .mission-craft-body {
   position: absolute;
   width: 40px;
   height: 54px;
   transform: translate(-50%, -50%);
 }
+
 .mission-spacecraft {
   position: relative;
   width: 100%;
   height: 100%;
 }
+
 .mission-exhaust {
   position: absolute;
   left: calc(50% - 4px);
@@ -451,101 +410,123 @@ onBeforeUnmount(() => {
   transform-origin: top;
   opacity: 0.65;
 }
+
 .mission-running .mission-exhaust {
   animation: mission-thrust 0.7s ease-in-out infinite alternate;
 }
+
 @keyframes mission-signal {
   from {
     opacity: 0.5;
     transform: scale(0.7);
   }
+
   to {
     opacity: 0;
     transform: scale(1.7);
   }
 }
+
 @keyframes mission-thrust {
   from {
     transform: scaleY(0.65);
     opacity: 0.55;
   }
+
   to {
     transform: scaleY(1.1);
     opacity: 0.95;
   }
 }
+
 @media (max-width: 1100px) {
   .mission-timeline {
     --flight-lane: 190px;
     --flight-gap: 36px;
   }
 }
+
 @media (max-width: 900px) {
   .mission-timeline {
     --flight-lane: 160px;
     --flight-gap: 26px;
   }
 }
+
 @media (max-width: 680px) {
   .mission-company-logo {
     width: 32px;
     height: 32px;
     border-radius: 8px;
   }
+
   .mission-company-logo img {
     padding: 4px;
   }
-  .company-logo-placeholder > span {
+
+  .company-logo-placeholder>span {
     display: none;
   }
+
   .company-logo-placeholder :deep(svg) {
     width: 18px;
     height: 18px;
   }
+
   .mission-timeline {
     --flight-lane: 38px;
     --flight-gap: 16px;
   }
+
   .mission-timeline .experience-row {
     display: block;
     padding-left: calc(var(--flight-lane) + var(--flight-gap));
     padding-bottom: 44px;
   }
+
   .mission-timeline .experience-period {
     flex-direction: row;
     align-items: center;
     margin-bottom: 18px;
     font-size: 12px;
   }
+
   .mission-craft-body {
     width: 27px;
     height: 36px;
   }
+
   .mission-exhaust {
     top: 29px;
     width: 6px;
     height: 20px;
     left: calc(50% - 3px);
   }
+
   .mission-timeline .experience-title {
     align-items: flex-start;
     flex-wrap: wrap;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
+
   .mission-running .mission-exhaust,
   .mission-running .mission-ripple {
     animation: none;
   }
 }
+
 @media print {
   .mission-flight-lane {
     display: none;
   }
+
   .mission-timeline .experience-row {
     display: block;
     padding: 0 0 24px;
   }
+
   .mission-timeline .experience-period {
     flex-direction: row;
     margin-bottom: 8px;

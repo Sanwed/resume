@@ -13,28 +13,19 @@ defineEmits<{ open: [project: Project] }>()
 
 <template>
   <article class="project-card">
-    <button
-      type="button"
-      class="project-visual"
-      :aria-label="`View project: ${project.name}`"
-      aria-haspopup="dialog"
-      :aria-expanded="opened"
-      @click="$emit('open', project)"
-    >
+    <button type="button" class="project-visual" :aria-label="`View project: ${project.name}`" aria-haspopup="dialog"
+      :aria-expanded="opened" @click="$emit('open', project)">
       <ProjectPreview :image="project.image" :name="project.name" />
     </button>
     <div class="project-meta">
-      <span>{{ project.category }}</span
-      ><span>{{ project.year }}</span>
+      <span>{{ project.category }}</span>
     </div>
     <h3>
-      <button
-        class="project-title-button"
-        aria-haspopup="dialog"
-        :aria-expanded="opened"
-        @click="$emit('open', project)"
-      >
-        {{ project.name }}<span class="project-arrow"><IconGlyph name="arrow" /></span>
+      <button class="project-title-button" aria-haspopup="dialog" :aria-expanded="opened"
+        @click="$emit('open', project)">
+        {{ project.name }}<span class="project-arrow">
+          <IconGlyph name="arrow" />
+        </span>
       </button>
     </h3>
     <p>{{ project.description }}</p>

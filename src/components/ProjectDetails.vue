@@ -128,7 +128,7 @@ onBeforeUnmount(() => {
           <header class="project-dialog-header">
             <div class="project-dialog-heading">
               <h2 id="project-dialog-title">{{ project.name }}</h2>
-              <p class="section-label">{{ project.category }} · {{ project.year }}</p>
+              <p class="section-label">{{ project.category }}</p>
             </div>
             <button ref="closeButton" class="dialog-close icon-button" aria-label="Close project details" autofocus
               @click="close">
@@ -152,11 +152,11 @@ onBeforeUnmount(() => {
               </p>
               <p class="project-role">{{ project.role }}</p>
               <div class="project-case-section">
-                <h3>The challenge</h3>
+                <h3>Задача разработки</h3>
                 <p>{{ project.problem }}</p>
               </div>
               <div class="project-case-section">
-                <h3>My contribution</h3>
+                <h3>Мой вклад</h3>
                 <p>{{ project.contribution }}</p>
               </div>
               <div v-if="project.outcome" class="project-case-section">

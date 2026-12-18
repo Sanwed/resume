@@ -573,7 +573,6 @@ h1>span {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: linear-gradient(transparent, #0b101df5 55%);
   font-size: 16px;
   letter-spacing: 0.2px;
   color: var(--soft);
@@ -744,9 +743,14 @@ h1>span {
   line-height: 1.85;
 }
 
+.experience-subtitle {
+  margin-top: 16px;
+  font-size: 18px;
+}
+
 .achievement-list {
   list-style: none;
-  margin-top: 17px;
+  margin-top: 8px;
 }
 
 .achievement-list li {
@@ -755,7 +759,7 @@ h1>span {
   color: var(--soft);
   font-size: 16px;
   line-height: 1.85;
-  margin-top: 9px;
+  margin-top: 8px;
 }
 
 .achievement-list li::before {
@@ -1176,7 +1180,7 @@ h1>span {
 
 .project-media-footer {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px 20px;
@@ -2085,10 +2089,7 @@ h1>span {
   }
 
   .header-contact {
-    min-height: 44px;
-    padding: 7px 10px;
-    font-size: 13px;
-    gap: 10px;
+    display: none;
   }
 
   .mobile-navigation {
@@ -2315,12 +2316,6 @@ h1>span {
 
   .project-dialog-intro {
     font-size: 16px;
-  }
-}
-
-@media (max-width: 360px) {
-  .header-contact {
-    display: none;
   }
 }
 

@@ -38,7 +38,6 @@ const heroCopyY = useTransform(heroProgress, [0, 1], ['0%', '5%'])
 const menuButton = useTemplateRef<HTMLButtonElement>('menuButton')
 const navOpen = ref(false)
 const activeSection = ref('home')
-const downloading = ref(false)
 const notice = ref('')
 const selectedProject = ref<Project | null>(null)
 const roleStart = resume.role.split(' ').slice(0, -1).join(' ')
@@ -47,11 +46,11 @@ const currentLanguage = resume.siteLanguages.find((language) => language.current
 const phoneHref = resume.phone.number ? `tel:${resume.phone.number.replace(/[^+\d]/g, '')}` : null
 const navigation = computed(() =>
   [
-    { id: 'about', label: 'About', visible: true },
-    { id: 'experience', label: 'Experience', visible: resume.experience.length > 0 },
-    { id: 'work', label: 'Work', visible: resume.projects.length > 0 },
-    { id: 'skills', label: 'Skills', visible: resume.skills.length > 0 },
-    { id: 'contact', label: 'Contact', visible: true },
+    { id: 'about', label: 'Обо мне', visible: true },
+    { id: 'experience', label: 'Опыт работы', visible: resume.experience.length > 0 },
+    { id: 'work', label: 'Мои проекты', visible: resume.projects.length > 0 },
+    { id: 'skills', label: 'Навыки', visible: resume.skills.length > 0 },
+    { id: 'contact', label: 'Контакты', visible: true },
   ].filter((item) => item.visible),
 )
 const starfield = Array.from({ length: 68 }, (_, index) => ({
@@ -162,17 +161,17 @@ onUnmounted(() => {
               item.label }}</a>
         </nav>
         <div class="header-actions">
-          <SitePopover label="Website language" align="end" compact>
+          <SitePopover label="Выберите язык" align="end" compact>
             <template #trigger="{ open, toggle, panelId }">
-              <button type="button" class="language-toggle" aria-label="Choose website language" aria-haspopup="dialog"
+              <button type="button" class="language-toggle" aria-label="Выберите язык" aria-haspopup="dialog"
                 :aria-expanded="open" :aria-controls="open ? panelId : undefined" @click="toggle">
                 <IconGlyph name="globe" :size="17" />
-                <span>{{ currentLanguage?.code.toUpperCase() ?? 'EN' }}</span>
+                <span>{{ currentLanguage?.code.toUpperCase() ?? 'ENG' }}</span>
                 <IconGlyph name="chevron" :size="12" />
               </button>
             </template>
             <template #default="{ close }">
-              <p class="language-menu-title">Website language</p>
+              <p class="language-menu-title">Выберите язык</p>
               <template v-for="language in resume.siteLanguages" :key="language.code">
                 <button v-if="language.current" class="language-option" type="button" aria-current="true"
                   @click="close()">
@@ -184,12 +183,10 @@ onUnmounted(() => {
                 <span v-else class="language-option language-unavailable"><span :lang="language.code">{{ language.label
                 }}</span><small>Coming soon</small></span>
               </template>
-              <p class="language-menu-note">More languages coming soon.</p>
             </template>
           </SitePopover>
-          <a href="/files/kozyukov_alexandr_vyacheslavovich_resume.pdf" download class="header-contact"
-            :disabled="downloading">
-            {{ downloading ? 'Preparing…' : 'Download' }}
+          <a href="/files/kozyukov_alexandr_vyacheslavovich_resume.pdf" download class="header-contact">
+            Скачать
             <IconGlyph name="download" :size="15" />
           </a>
           <button ref="menuButton" class="mobile-menu-button icon-button"
@@ -206,9 +203,8 @@ onUnmounted(() => {
           }}
           <IconGlyph name="arrow" :size="18" />
         </a>
-        <a href="/files/kozyukov_alexandr_vyacheslavovich_resume.pdf" download class="mobile-resume-link"
-          :disabled="downloading">
-          {{ downloading ? 'Preparing PDF…' : 'Download resume' }}
+        <a href="/files/kozyukov_alexandr_vyacheslavovich_resume.pdf" download class="mobile-resume-link">
+          Скачать резюме
           <IconGlyph name="download" :size="18" />
         </a>
       </nav>
@@ -235,7 +231,7 @@ onUnmounted(() => {
               <span class="status-dot" />{{ resume.availability }}
             </div>
             <p class="hero-introduction" data-hero-reveal>
-              HI, I’M <span>{{ resume.name }}</span>
+              ПРИВЕТ! Я <span>{{ resume.name }}</span>
             </p>
             <h1 data-hero-reveal>
               <span v-if="roleStart">{{ roleStart }}</span><span class="hero-role-end">{{ roleEnd }}<span
@@ -243,15 +239,13 @@ onUnmounted(() => {
             </h1>
             <p class="hero-description" data-hero-reveal>{{ resume.tagline }}</p>
             <div class="hero-actions" data-hero-reveal>
-              <a class="button button-primary" :href="resume.experience.length ? '#experience' : '#work'">{{
-                resume.experience.length ? 'View experience' : 'View projects' }}
+              <a class="button button-primary" href="#experience">
+                Опыт работы
                 <IconGlyph name="arrow" :size="18" />
               </a>
-              <a href="/files/kozyukov_alexandr_vyacheslavovich_resume.pdf" download class="button button-secondary"
-                :disabled="downloading">
-                <IconGlyph name="download" :size="17" />{{
-                  downloading ? 'Preparing PDF…' : 'Download resume'
-                }}
+              <a href="/files/kozyukov_alexandr_vyacheslavovich_resume.pdf" download class="button button-secondary">
+                <IconGlyph name="download" :size="17" />
+                Скачать резюме
               </a>
             </div>
             <div class="hero-socials" data-hero-reveal>
@@ -279,11 +273,11 @@ onUnmounted(() => {
       <section id="about" class="about-section section container">
         <RevealBlock class="about-layout">
           <div class="about-content">
-            <h2>I like making things<br /><span class="muted-heading">easier to use.</span></h2>
+            <h2>Превращаю идеи <br /><span class="muted-heading">в работающие решения</span></h2>
             <div class="about-summary">
-              <p class="summary-copy">{{ resume.summary }}</p>
+              <p class="summary-copy" v-html="resume.summary" />
               <details v-if="resume.details?.length" class="profile-details">
-                <summary>Professional & personal details</summary>
+                <summary>Полная информация</summary>
                 <dl>
                   <div v-for="detail in resume.details" :key="detail.label">
                     <dt>{{ detail.label }}</dt>
@@ -291,7 +285,7 @@ onUnmounted(() => {
                   </div>
                 </dl>
               </details>
-              <div v-if="resume.languages.length" class="about-languages" aria-label="Spoken languages">
+              <div v-if="resume.languages.length" class="about-languages" aria-label="Доступные языки">
                 <IconGlyph name="globe" :size="16" />
                 <span v-for="language in resume.languages" :key="language.name">{{ language.name }}
                   <span class="language-proficiency">{{ language.proficiency }}</span></span>
@@ -310,7 +304,7 @@ onUnmounted(() => {
       <section v-if="resume.experience.length" id="experience" class="experience-section section container">
         <RevealBlock class="section-heading">
           <div>
-            <h2>Work experience<span class="accent-period">.</span></h2>
+            <h2>Опыт работы</h2>
           </div>
         </RevealBlock>
         <ExperienceTimeline :jobs="resume.experience" />
@@ -318,9 +312,7 @@ onUnmounted(() => {
 
       <section v-if="resume.projects.length" id="work" class="work-section section container">
         <RevealBlock class="section-heading">
-          <div>
-            <h2>Commercial projects<span class="accent-period">.</span></h2>
-          </div>
+          <h2>Мои проекты</h2>
         </RevealBlock>
         <div class="projects-grid">
           <div v-for="project in resume.projects" :key="project.id" class="project-grid-item">
@@ -430,10 +422,8 @@ onUnmounted(() => {
                 </span>
                 <span>{{ resume.workPreference }}</span>
               </div>
-              <a href="/files/kozyukov_alexandr_vyacheslavovich_resume.pdf" download class="text-link contact-resume"
-                :disabled="downloading">
-                {{ downloading ? 'Preparing PDF…' : 'Download resume'
-                }}
+              <a href="/files/kozyukov_alexandr_vyacheslavovich_resume.pdf" download class="text-link contact-resume">
+                Скачать резюме
                 <IconGlyph name="download" :size="16" />
               </a>
             </div>

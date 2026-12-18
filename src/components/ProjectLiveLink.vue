@@ -6,22 +6,14 @@ defineProps<{ project: Project }>()
 </script>
 
 <template>
-  <a
-    v-if="project.liveUrl"
-    :href="project.liveUrl"
-    class="button button-secondary project-live-link"
-    :aria-label="`View live project: ${project.name} (opens in a new tab)`"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    Live project <IconGlyph name="arrow" :size="16" />
+  <a v-if="project.liveUrl" :href="project.liveUrl" class="button button-secondary project-live-link" target="_blank"
+    rel="noopener noreferrer">
+    Ссылка на проект
+    <IconGlyph name="arrow" :size="16" />
   </a>
-  <button
-    v-else
-    class="button button-secondary project-live-link"
-    :aria-label="`Live project unavailable: ${project.name}`"
-    disabled
-  >
-    Live project <IconGlyph name="arrow" :size="16" />
+  <button v-else class="button button-secondary project-live-link"
+    :aria-label="`Ссылка на проект недоступна: ${project.name}`" disabled>
+    Ссылка на проект
+    <IconGlyph name="arrow" :size="16" />
   </button>
 </template>
