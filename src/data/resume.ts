@@ -53,13 +53,11 @@ export interface Credential {
 }
 
 export interface Resume {
-  isTemplate: boolean
   name: string
   initials: string
   role: string
   tagline: string
   location: string
-  timezone: string
   availability: string
   workPreference: string
   email: string
@@ -79,18 +77,15 @@ export interface Resume {
   languages: { name: string; proficiency: string }[]
 }
 
-// Imported from the supplied resume PDF. Bracketed values, empty URLs, and media
-// marked as placeholders still need information that the PDF did not provide.
 export const resume: Resume = {
-  isTemplate: true,
   name: 'Александр Козюков',
   initials: 'AK',
   role: 'Middle Frontend Разработчик',
   tagline: 'Я проектирую и разрабатываю проекты на Vue, Nuxt и TypeScript',
   location: 'Москва, Россия',
-  timezone: '[Time zone]',
   availability: 'Открыт к предложениям',
-  workPreference: 'Remote · Full-time, part-time, or project work',
+  workPreference:
+    'Удаленный, гибридный или офисный формат · Полная или частичная занятость, проектная деятельность',
   email: 'kozyuckov.alex@gmail.com',
   phone: { label: '+7 (965) 696-90-66', number: '+79656969066', preferred: true },
   photo: {
@@ -101,9 +96,8 @@ export const resume: Resume = {
   links: [
     { label: 'GitHub', url: 'https://github.com/Sanwed/', icon: 'github' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/sanwed', icon: 'linkedin' },
-    { label: 'Telegram', url: 'https://t.me/alex__kozyukov', icon: 'telegram' },
+    { label: 'Telegram', url: 'https://t.me/alex_kozyukov', icon: 'telegram' },
   ],
-  // Site navigation is independent of the spoken languages listed in the PDF.
   siteLanguages: [
     { code: 'рус', label: 'Русский', url: '/frontend', current: true },
     { code: 'eng', label: 'English', url: null },
@@ -134,10 +128,10 @@ export const resume: Resume = {
       location: 'Москва, Россия',
       type: 'Полная занятость',
       description:
-        'Разработка и поддержка высоконагруженных веб-приложений с использованием Vue 3 Composition API, Nuxt 3, TypeScript и Pinia. Участие в проектах крупных заказчиков, включая KIA, Би-Би, Teamly, корпоративный интранет-портал СберТех, а также автомобильный маркетплейс под NDA.',
+        'Разработка и поддержка высоконагруженных веб-приложений с использованием Vue 3 Composition API, Nuxt 3, TypeScript и Pinia. Участие в проектах крупных заказчиков, включая KIA, Москвич, Би-Би, Teamly, корпоративный интранет-портал СберТех.',
       achievements: [
         'Одновременно разрабатывал 5 коммерческих проектов, успешно завершая все поставленные задачи.',
-        'Разработал Frontend архитектуру автомобильного маркетплейса с нуля до финальных релизов. Реализовал каталог, фильтры, расчёт кредита, Trade-in, конфигуратор, интеграции с backend и сторонними API. После запуска продолжил участвовать в развитии и поддержке проекта.',
+        'Разработал Frontend архитектуру нового сайта "Москвич" с нуля до финальных релизов. Реализовал каталог, фильтры, расчёт кредита, Trade-in, конфигуратор, интеграции с backend и сторонними API (Яндекс карты). После запуска продолжил участвовать в развитии и поддержке проекта.',
         'Провел полный редизайн и оптимизацию всех страниц личного кабинета KIA, улучшив удобство использования и доступность интерфейса.',
         'Устранил все баги Би-Би, выявленные перед релизом, а также улучшил взаимодействие с пользовательским интерфейсом и административной панелью.',
         'Разработал с нуля клиентскую часть нового сайта компании QSOFT (по новому дизайну, включая различные анимации), способствуя привлечению новых клиентов.',
@@ -230,7 +224,7 @@ export const resume: Resume = {
         'Требовался полный редизайн сайта, улучшение логики ключевых страниц и UI Kit, а также дальнейшая техническая поддержка и исправление ошибок.',
       contribution:
         'Устранил многочисленные проблемы, с которыми сталкивались пользователи, включая визуальные дефекты и ошибки бизнес-логики. Разрабатывал адаптивную верстку новых лендингов, переработал UI-kit интерактивных компонентов, полностью обновил все страницы Личного кабинета, а также улучшил функциональность и дизайн раздела Запись на сервис.',
-      technologies: ['Vue', 'JavaScript', 'Pinia', 'SCSS', 'Figma', 'GitLab', 'HTML'],
+      technologies: ['Vue', 'JavaScript', 'Pinia', 'CSS', 'SCSS', 'Figma', 'GitLab', 'HTML'],
       liveUrl: 'https://www.kia.ru/',
       sourceUrl: null,
     },
@@ -318,11 +312,13 @@ export const resume: Resume = {
         'Vue',
         'TypeScript',
         'Pinia',
+        'CSS',
         'Tailwind',
         'Shadcn UI',
         'Figma',
         'GitLab',
         'Zod',
+        'HTML',
       ],
       liveUrl: 'https://moskvich-m.ru',
       sourceUrl: null,
@@ -374,7 +370,19 @@ export const resume: Resume = {
         'Разработать новую версию сайта с новым дизайном и улучшенным функционалом для привлечения новых клиентов и улучшения пользовательского опыта',
       contribution:
         'Подключился к проекту на середине его реализации. Доработал умную систему поиска по артикулу, коду, категории, вин-номеру и прочим параметрам. Разработал клиентскую часть схемы для более удобного и легкого поиска запчастей, сверстал модальное окно выбора города и магазина с использованием API Яндекс карт',
-      technologies: ['Nuxt 3', 'Vue', 'TypeScript', 'Pinia', 'SCSS', 'PrimeVue', 'Zod'],
+      technologies: [
+        'Nuxt 3',
+        'Vue',
+        'TypeScript',
+        'Pinia',
+        'CSS',
+        'SCSS',
+        'PrimeVue',
+        'Zod',
+        'GitLab',
+        'HTML',
+        'Figma',
+      ],
       liveUrl: 'https://bi-bi.ru/',
       sourceUrl: null,
     },
@@ -469,7 +477,7 @@ export const resume: Resume = {
         'С нуля создал frontend и backend структуры веб-приложения. Сверстал все страницы и разработал функциональные модули. Использовал Claude API в качестве ИИ-агента, добавил возможно отслеживать прогресс в формате реального времени и выполнение задач на фоне с помощью Inngest. Разработал многофункциональную регистрацию/авторизацию с помощью BetterAuth. Создал систему оповещений внутри приложения. Внедрил простую систему покупки токенов с помощью Stripe. Добавил светлую и темную тему сайта.',
       technologies: [
         'Nuxt 4',
-        'Vue 3',
+        'Vue',
         'TypeScript',
         'Tailwind',
         'Prisma ORM',
@@ -478,79 +486,77 @@ export const resume: Resume = {
         'Stripe',
         'Inngest',
         'AI SDK',
+        'Git',
+        'CSS',
+        'HTML',
+        'Figma',
       ],
     },
   ],
   skills: [
     {
-      title: 'Frontend engineering',
-      description: 'Core stack: Vue 3 and Nuxt 3. Intermediate knowledge of React and Next.js.',
+      title: 'Frontend-разработка',
+      description: 'Основной стек и экосистема Vue для разработки веб-приложений.',
       items: [
-        'JavaScript (ESNext)',
+        'Nuxt 3',
+        'Nuxt 4',
+        'Vue',
+        'Pinia',
         'TypeScript',
-        'Vue.js',
-        'Nuxt',
-        'React',
-        'Next.js',
-        'SSR',
-        'SPA',
+        'JavaScript',
+        'HTML',
+        'CSS',
+        'Vue Router',
       ],
     },
     {
-      title: 'Interface & interaction',
-      description: 'Responsive, semantic, accessible interfaces built from Figma designs.',
+      title: 'Интерфейсы и взаимодействие',
+      description:
+        'Создание адаптивных, семантически корректных и доступных интерфейсов на основе макетов Figma.',
       items: [
-        'HTML & CSS',
-        'CSS / Sass',
-        'Tailwind',
-        'BEM',
-        'Shadcn',
-        'PrimeVue',
+        'HTML',
+        'CSS',
+        'SCSS',
         'Figma',
+        'Tailwind',
+        'PrimeVue',
+        'Shadcn UI',
+        'Nuxt UI',
+        'БЭМ',
         'Responsive design',
         'Accessibility',
-        'UI / UX',
       ],
     },
     {
-      title: 'Quality & delivery',
-      description: 'Code review, testing, build tooling, and production support.',
-      items: [
-        'Jest',
-        'Git',
-        'GitLab',
-        'CI / CD',
-        'Webpack',
-        'Vite',
-        'Code review',
-        'Web performance',
-        'SEO',
-      ],
+      title: 'Fullstack и интеграции',
+      description: 'Backend, работа с данными, фоновыми задачами, авторизацией и внешними API.',
+      items: ['Prisma ORM', 'Zod', 'Inngest', 'AI SDK', 'REST API', 'Яндекс карты API'],
     },
     {
-      title: 'Application architecture',
-      description: 'State management, backend integration, and complex business logic.',
-      items: ['Pinia', 'Vuex', 'REST APIs'],
+      title: 'Качество кода',
+      description: 'Контроль версий, тестирование, сборка и командная разработка.',
+      items: ['Git', 'GitLab', 'Webpack', 'Vite', 'Vitest', 'Code review', 'SEO'],
     },
   ],
   education: [
     {
-      title: 'Secondary education',
+      title: 'Среднее специальное',
       organization: 'ОГБПОУ ДТК',
       period: '2026',
-      description: '[Program / specialization]',
+      description: '09.02.07 Информационные системы и программирование',
     },
     {
-      title: 'Frontend Development with React',
-      organization: 'Netology',
-      period: '2025',
-      description: 'Frontend developer training focused on React.',
-    },
-    {
-      title: 'Frontend Developer Professional Program',
+      title: 'Frontend-разработчик',
       organization: 'HTML Academy',
       period: '2023',
-      description: 'Professional training in frontend development.',
+      description:
+        'Основы и принципы Frontend-разработки на HTML, CSS, JS. Использование сборщиков и Git',
+    },
+    {
+      title: 'Frontend разработка на React',
+      organization: 'Netology',
+      period: '2025',
+      description: 'Использование React для проектирования и разработки SPA',
     },
   ],
   certifications: [
@@ -559,12 +565,6 @@ export const resume: Resume = {
       organization: 'EF SET',
       period: '2024',
       description: 'English: B2 — Upper intermediate.',
-    },
-    {
-      title: 'Frontend Developer Professional Program',
-      organization: 'HTML Academy',
-      period: '2023',
-      description: 'Electronic certificate for the frontend developer program.',
     },
   ],
   teaching: [
@@ -584,6 +584,7 @@ export const resume: Resume = {
         'Helped students prepare for their final project presentations.',
       ],
       technologies: ['HTML & CSS', 'JavaScript', 'Code review'],
+      responsibilities: [],
       focus: [
         {
           title: 'Mentoring & lessons',

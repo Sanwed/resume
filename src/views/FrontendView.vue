@@ -324,7 +324,7 @@ onUnmounted(() => {
       <section v-if="resume.skills.length" id="skills" class="skills-section section container">
         <RevealBlock class="section-heading">
           <div>
-            <h2>Skills & tools<span class="accent-period">.</span></h2>
+            <h2>Навыки и инструменты</h2>
           </div>
         </RevealBlock>
         <SkillsSpotlight :groups="resume.skills" :projects="resume.projects" @open="openProject" />
@@ -334,20 +334,16 @@ onUnmounted(() => {
         class="education-section section container">
         <RevealBlock class="section-heading">
           <div>
-            <h2>Education & learning<span class="accent-period">.</span></h2>
+            <h2>Образование</h2>
           </div>
         </RevealBlock>
         <div class="education-grid">
           <RevealBlock v-if="resume.education.length" class="credential-group">
             <div class="credential-group-label">
               <IconGlyph name="book" :size="20" />
-              <h3>Education</h3>
+              <h3>Образование</h3>
             </div>
             <article v-for="item in resume.education" :key="item.title" class="credential">
-              <div class="credential-meta">
-                <span class="credential-period">{{ item.period }}</span><span v-if="resume.isTemplate && item.sample"
-                  class="sample-label">Sample</span>
-              </div>
               <h4>{{ item.title }}</h4>
               <p class="credential-organization">{{ item.organization }}</p>
               <p v-if="item.description">{{ item.description }}</p>
@@ -360,13 +356,9 @@ onUnmounted(() => {
           <RevealBlock v-if="resume.certifications.length" :delay="0.1" class="credential-group">
             <div class="credential-group-label">
               <IconGlyph name="star" :size="20" />
-              <h3>Certifications</h3>
+              <h3>Сертификаты</h3>
             </div>
             <article v-for="item in resume.certifications" :key="item.title" class="credential">
-              <div class="credential-meta">
-                <span class="credential-period">{{ item.period }}</span><span v-if="resume.isTemplate && item.sample"
-                  class="sample-label">Sample</span>
-              </div>
               <h4>{{ item.title }}</h4>
               <p class="credential-organization">{{ item.organization }}</p>
               <p v-if="item.description">{{ item.description }}</p>
@@ -379,7 +371,9 @@ onUnmounted(() => {
         </div>
       </section>
 
-      <section v-if="resume.teaching.length" id="teaching" class="teaching-section section container">
+      <!-- TODO: Finish later -->
+      <section v-if="resume.teaching.length" id="teaching" class="teaching-section section container"
+        style="display: none;">
         <RevealBlock class="section-heading">
           <h2>Teaching<span class="accent-period">.</span></h2>
         </RevealBlock>
@@ -412,9 +406,9 @@ onUnmounted(() => {
           <RevealBlock class="contact-layout">
             <div class="contact-copy">
               <div class="availability"><span class="status-dot" />{{ resume.availability }}</div>
-              <h2>Let’s <span>connect.</span></h2>
+              <h2>Контакты</h2>
               <p class="contact-description">
-                Have a role or a project in mind?<br />Choose the easiest way to reach me.
+                Есть интересная вакансия или проект?<br />Свяжитесь со мной удобным способом.
               </p>
               <div class="contact-details">
                 <span>
@@ -441,8 +435,9 @@ onUnmounted(() => {
               <div class="contact-method-row">
                 <a v-if="phoneHref" :href="phoneHref" class="contact-method">
                   <IconGlyph name="phone" :size="23" />
-                  <span><small>Phone{{ resume.phone.preferred ? ' · Preferred contact' : '' }}</small><strong>{{
-                    resume.phone.label }}</strong></span>
+                  <span><small>Телефон{{ resume.phone.preferred ? ' · Предпочитаемый способ связи' : ''
+                      }}</small><strong>{{
+                        resume.phone.label }}</strong></span>
                   <IconGlyph name="arrow" :size="19" class="contact-method-arrow" />
                 </a>
                 <div v-else class="contact-method contact-unavailable">
