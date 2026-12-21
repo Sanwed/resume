@@ -143,7 +143,7 @@ onBeforeUnmount(() => {
               <div class="project-dialog-links">
                 <ProjectLiveLink :project="project" />
                 <a v-if="project.sourceUrl" :href="project.sourceUrl" class="button button-secondary" target="_blank"
-                  rel="noopener noreferrer">Source code
+                  rel="noopener noreferrer">Исходный код
                   <IconGlyph name="github" :size="17" />
                 </a>
               </div>
@@ -160,7 +160,7 @@ onBeforeUnmount(() => {
                 <p>{{ project.contribution }}</p>
               </div>
               <div v-if="project.outcome" class="project-case-section">
-                <h3>The outcome</h3>
+                <h3>Результат</h3>
                 <p>{{ project.outcome }}</p>
               </div>
             </div>

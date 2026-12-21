@@ -161,7 +161,7 @@ onUnmounted(() => {
               item.label }}</a>
         </nav>
         <div class="header-actions">
-          <SitePopover label="Выберите язык" align="end" compact>
+          <SitePopover v-if="resume.siteLanguages.length > 1" label="Выберите язык" align="end" compact>
             <template #trigger="{ open, toggle, panelId }">
               <button type="button" class="language-toggle" aria-label="Выберите язык" aria-haspopup="dialog"
                 :aria-expanded="open" :aria-controls="open ? panelId : undefined" @click="toggle">
