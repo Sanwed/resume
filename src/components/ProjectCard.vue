@@ -13,7 +13,7 @@ defineEmits<{ open: [project: Project] }>()
 
 <template>
   <article class="project-card">
-    <button type="button" class="project-visual" :aria-label="`View project: ${project.name}`" aria-haspopup="dialog"
+    <button type="button" class="project-visual" :aria-label="`Открыть кейс проекта: ${project.name}`" aria-haspopup="dialog"
       :aria-expanded="opened" @click="$emit('open', project)">
       <ProjectPreview :image="project.image" :name="project.name" />
     </button>

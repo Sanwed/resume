@@ -130,7 +130,7 @@ onBeforeUnmount(() => {
               <h2 id="project-dialog-title">{{ project.name }}</h2>
               <p class="section-label">{{ project.category }}</p>
             </div>
-            <button ref="closeButton" class="dialog-close icon-button" aria-label="Close project details" autofocus
+              <button ref="closeButton" class="dialog-close icon-button" aria-label="Закрыть описание проекта" autofocus
               @click="close">
               <IconGlyph name="close" :size="18" />
             </button>

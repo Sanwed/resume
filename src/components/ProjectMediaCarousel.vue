@@ -53,7 +53,7 @@ function onKeydown(event: KeyboardEvent) {
     class="project-media"
     :class="{ 'project-media-animated': enabled }"
     aria-roledescription="carousel"
-    :aria-label="`${project.name} media`"
+    :aria-label="`Медиа проекта «${project.name}»`"
     @keydown="onKeydown"
   >
     <Swiper
@@ -75,7 +75,7 @@ function onKeydown(event: KeyboardEvent) {
         class="project-media-slide"
         role="group"
         aria-roledescription="slide"
-        :aria-label="`${index + 1} of ${project.media.length}: ${item.caption}`"
+        :aria-label="`${index + 1} из ${project.media.length}: ${item.caption}`"
         :aria-hidden="current !== index"
         :inert="current !== index"
       >
@@ -92,18 +92,18 @@ function onKeydown(event: KeyboardEvent) {
         <button
           type="button"
           class="media-arrow"
-          aria-label="Previous slide"
+          aria-label="Предыдущий слайд"
           :aria-controls="slideId"
           @click="select(current - 1)"
         >
           <IconGlyph name="right" :size="16" class="media-arrow-back" />
         </button>
-        <div class="project-media-selectors" role="group" aria-label="Choose a slide">
+        <div class="project-media-selectors" role="group" aria-label="Выбрать слайд">
           <button
             v-for="(item, index) in project.media"
             :key="index"
             type="button"
-            :aria-label="`Slide ${index + 1}: ${item.caption}`"
+            :aria-label="`Слайд ${index + 1} из ${project.media.length}: ${item.caption}`"
             :aria-current="current === index ? 'true' : undefined"
             :aria-controls="slideId"
             @click="select(index)"
@@ -114,7 +114,7 @@ function onKeydown(event: KeyboardEvent) {
         <button
           type="button"
           class="media-arrow"
-          aria-label="Next slide"
+          aria-label="Следующий слайд"
           :aria-controls="slideId"
           @click="select(current + 1)"
         >

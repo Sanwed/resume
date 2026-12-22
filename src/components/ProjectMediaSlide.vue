@@ -26,7 +26,7 @@ onBeforeUnmount(() => video.value?.pause())
 <template>
   <div v-if="failed" class="project-media-error" role="status">
     <IconGlyph name="layers" :size="32" />
-    <p>This {{ media.type }} couldn’t load.</p>
+    <p>Не удалось загрузить {{ media.type === 'video' ? 'видео' : 'изображение' }}.</p>
   </div>
   <video v-else-if="media.type === 'video'" ref="video" :src="media.src" :poster="media.poster"
     :aria-label="media.caption" :autoplay="active && autoplay" muted loop playsinline controls preload="metadata"

@@ -5,7 +5,7 @@ defineProps<{ skills: string[] }>()
 </script>
 
 <template>
-  <ul class="skill-tags" aria-label="Technologies">
+  <ul class="skill-tags" aria-label="Технологии">
     <li
       v-for="skill in skills"
       :key="skill"

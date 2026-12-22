@@ -55,8 +55,8 @@ function navigate(event: KeyboardEvent, groupIndex: number) {
 <template>
   <div ref="root" class="skills-spotlight" :class="{ 'skill-transitions': enabled }">
     <p :id="hintId" class="skill-keyboard-hint">
-      Use the arrow keys to move between skills with project evidence. Press Enter or Space to view
-      related projects.
+      Используйте стрелки, чтобы перемещаться между навыками с подтверждёнными проектами. Нажмите
+      Enter или пробел, чтобы открыть связанный кейс.
     </p>
     <div class="skills-grid">
       <RevealBlock
@@ -79,7 +79,7 @@ function navigate(event: KeyboardEvent, groupIndex: number) {
             :key="skill.name"
             :style="{ '--skill-color': skill.colors[0], '--skill-light': skill.colors[1] }"
           >
-            <SitePopover v-if="skill.evidence.length" :label="`${skill.name} in projects`">
+            <SitePopover v-if="skill.evidence.length" :label="`${skill.name}: подтверждение в проектах`">
               <template #trigger="{ open, toggle, panelId }">
                 <button
                   type="button"
@@ -103,7 +103,7 @@ function navigate(event: KeyboardEvent, groupIndex: number) {
                   <span class="skill-project-count"
                     >{{ skill.evidence.length
                     }}<span class="sr-only">
-                      related {{ skill.evidence.length === 1 ? 'project' : 'projects' }}</span
+                      {{ skill.evidence.length === 1 ? 'связанный проект' : 'связанных проекта' }}</span
                     ></span
                   >
                   <IconGlyph name="arrow" :size="13" class="skill-disclosure" />
@@ -115,7 +115,7 @@ function navigate(event: KeyboardEvent, groupIndex: number) {
                   <button
                     type="button"
                     class="icon-button"
-                    :aria-label="`Close ${skill.name} projects`"
+                    :aria-label="`Закрыть проекты по навыку ${skill.name}`"
                     @click="close()"
                   >
                     <IconGlyph name="close" :size="16" />
@@ -132,10 +132,10 @@ function navigate(event: KeyboardEvent, groupIndex: number) {
                     type="button"
                     class="text-link"
                     aria-haspopup="dialog"
-                    :aria-label="`View case study: ${item.project.name}`"
+                    :aria-label="`Открыть кейс проекта ${item.project.name}`"
                     @click="showProject(item.project, close)"
                   >
-                    View project <IconGlyph name="arrow" :size="14" />
+                    Открыть кейс <IconGlyph name="arrow" :size="14" />
                   </button>
                 </article>
               </template>

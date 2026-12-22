@@ -50,6 +50,7 @@ const navigation = computed(() =>
     { id: 'experience', label: 'Опыт работы', visible: resume.experience.length > 0 },
     { id: 'work', label: 'Мои проекты', visible: resume.projects.length > 0 },
     { id: 'skills', label: 'Навыки', visible: resume.skills.length > 0 },
+    { id: 'teaching', label: 'Наставничество', visible: resume.teaching.length > 0 },
     { id: 'contact', label: 'Контакты', visible: true },
   ].filter((item) => item.visible),
 )
@@ -75,9 +76,9 @@ function announce(message: string) {
 async function copyEmail() {
   try {
     await navigator.clipboard.writeText(resume.email)
-    announce('Email address copied.')
+    announce('Адрес электронной почты скопирован.')
   } catch {
-    announce(`Copy this email address: ${resume.email}`)
+    announce(`Скопируйте адрес электронной почты: ${resume.email}`)
   }
 }
 
@@ -144,18 +145,18 @@ onUnmounted(() => {
   <div class="resume-site" :class="{ 'motion-paused': !motionEnabled }">
     <AmbientSpace />
     <SpaceCursor :target="selectedProject ? '#project-dialog' : 'body'" />
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
     <motion.div class="reading-progress" :style="{ scaleX: scrollYProgress }" aria-hidden="true" />
 
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="#home" aria-label="Back to introduction" @click="closeMenu">
+        <a class="brand" href="#home" aria-label="К началу страницы" @click="closeMenu">
           <svg class="brand-symbol" width="27" height="27" viewBox="0 0 32 32" fill="none" aria-hidden="true">
             <path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M6.8 25.2 25.2 6.8" stroke="currentColor" stroke-width="2.5" />
           </svg>
           <span>{{ resume.name }}</span>
         </a>
-        <nav class="desktop-navigation" aria-label="Main navigation">
+        <nav class="desktop-navigation" aria-label="Основная навигация">
           <a v-for="item in navigation" :key="item.id" :href="`#${item.id}`"
             :aria-current="activeSection === item.id ? 'location' : undefined" @click="onNavigationClick(item.id)">{{
               item.label }}</a>
@@ -180,8 +181,6 @@ onUnmounted(() => {
                 </button>
                 <a v-else-if="language.url" :href="language.url" :hreflang="language.code" :lang="language.code"
                   class="language-option">{{ language.label }}</a>
-                <span v-else class="language-option language-unavailable"><span :lang="language.code">{{ language.label
-                }}</span><small>Coming soon</small></span>
               </template>
             </template>
           </SitePopover>
@@ -190,13 +189,13 @@ onUnmounted(() => {
             <IconGlyph name="download" :size="15" />
           </a>
           <button ref="menuButton" class="mobile-menu-button icon-button"
-            :aria-label="navOpen ? 'Close menu' : 'Open menu'" :aria-expanded="navOpen"
+            :aria-label="navOpen ? 'Закрыть меню' : 'Открыть меню'" :aria-expanded="navOpen"
             aria-controls="mobile-navigation" @click="navOpen = !navOpen">
             <IconGlyph :name="navOpen ? 'close' : 'menu'" />
           </button>
         </div>
       </div>
-      <nav v-if="navOpen" id="mobile-navigation" class="mobile-navigation" aria-label="Mobile navigation">
+      <nav v-if="navOpen" id="mobile-navigation" class="mobile-navigation" aria-label="Мобильная навигация">
         <a v-for="item in navigation" :key="item.id" :href="`#${item.id}`"
           :aria-current="activeSection === item.id ? 'location' : undefined" @click="onNavigationClick(item.id)">{{
             item.label
@@ -249,13 +248,13 @@ onUnmounted(() => {
               </a>
             </div>
             <div class="hero-socials" data-hero-reveal>
-              <a :href="`mailto:${resume.email}`" aria-label="Send an email">
+              <a :href="`mailto:${resume.email}`" aria-label="Написать на электронную почту">
                 <IconGlyph name="mail" :size="19" />
               </a><template v-for="link in resume.links" :key="link.label"><a v-if="link.url" :href="link.url"
                   target="_blank" rel="noopener noreferrer" :aria-label="link.label">
                   <IconGlyph :name="link.icon" :size="18" />
                 </a><span v-else class="unconfigured-social" role="img"
-                  :aria-label="`${link.label} profile not added yet`">
+                  :aria-label="`${link.label}: профиль пока не добавлен`">
                   <IconGlyph :name="link.icon" :size="18" />
                 </span></template>
               <span class="hero-location">
@@ -371,11 +370,9 @@ onUnmounted(() => {
         </div>
       </section>
 
-      <!-- TODO: Finish later -->
-      <section v-if="resume.teaching.length" id="teaching" class="teaching-section section container"
-        style="display: none;">
+      <section v-if="resume.teaching.length" id="teaching" class="teaching-section section container">
         <RevealBlock class="section-heading">
-          <h2>Teaching<span class="accent-period">.</span></h2>
+          <h2>Преподавание и наставничество</h2>
         </RevealBlock>
         <RevealBlock v-for="job in resume.teaching" :key="job.id" class="teaching-card">
           <div class="teaching-overview">
@@ -425,10 +422,10 @@ onUnmounted(() => {
               <div class="contact-method-row">
                 <a :href="`mailto:${resume.email}`" class="contact-method">
                   <IconGlyph name="mail" :size="23" />
-                  <span><small>Email</small><strong>{{ resume.email }}</strong></span>
+                  <span><small>Электронная почта</small><strong>{{ resume.email }}</strong></span>
                   <IconGlyph name="arrow" :size="19" class="contact-method-arrow" />
                 </a>
-                <button class="icon-button" aria-label="Copy email address" @click="copyEmail">
+                <button class="icon-button" aria-label="Скопировать адрес электронной почты" @click="copyEmail">
                   <IconGlyph name="copy" :size="16" />
                 </button>
               </div>
@@ -436,13 +433,13 @@ onUnmounted(() => {
                 <a v-if="phoneHref" :href="phoneHref" class="contact-method">
                   <IconGlyph name="phone" :size="23" />
                   <span><small>Телефон{{ resume.phone.preferred ? ' · Предпочитаемый способ связи' : ''
-                      }}</small><strong>{{
+                  }}</small><strong>{{
                         resume.phone.label }}</strong></span>
                   <IconGlyph name="arrow" :size="19" class="contact-method-arrow" />
                 </a>
                 <div v-else class="contact-method contact-unavailable">
                   <IconGlyph name="phone" :size="23" />
-                  <span><small>Phone</small><strong>{{ resume.phone.label }}</strong></span>
+                  <span><small>Телефон</small><strong>{{ resume.phone.label }}</strong></span>
                 </div>
               </div>
               <div class="contact-socials">
@@ -452,8 +449,8 @@ onUnmounted(() => {
                     <IconGlyph name="arrow" :size="13" />
                   </a>
                   <div v-else class="contact-social contact-unavailable">
-                    <IconGlyph :name="link.icon" :size="21" /><span>{{ link.label }}<small>Profile coming
-                        soon</small></span>
+                    <IconGlyph :name="link.icon" :size="21" /><span>{{ link.label }}<small>Профиль не
+                        добавлен</small></span>
                   </div>
                 </template>
               </div>

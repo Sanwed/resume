@@ -28,7 +28,7 @@ watch(
     <div v-else class="project-cover-placeholder">
       <IconGlyph name="image" :size="32" />
       <span>{{ name }}</span>
-      <small>Project image</small>
+      <small>Изображение проекта</small>
     </div>
   </div>
 </template>

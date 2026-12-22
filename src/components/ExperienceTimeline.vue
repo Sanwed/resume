@@ -179,7 +179,7 @@ onBeforeUnmount(() => {
           @error="failedLogos.add(jobs[index]!.id)" />
         <span v-else class="company-logo-placeholder">
           <IconGlyph name="building" :size="22" />
-          <span>Logo</span>
+          <span>Логотип</span>
         </span>
       </div>
       <motion.div v-if="route" class="mission-craft" :style="{ x: craftX, y: craftY, rotate: craftHeading }">
@@ -211,7 +211,7 @@ onBeforeUnmount(() => {
       <li v-for="job in jobs" :key="job.id" class="experience-row" :class="{ 'experience-current': job.current }">
         <div class="experience-period">
           <span>{{ job.period }}</span>
-          <span v-if="job.current" class="sr-only">Currently working here</span>
+          <span v-if="job.current" class="sr-only">Работаю здесь сейчас</span>
         </div>
         <RevealBlock class="experience-details">
           <article>
