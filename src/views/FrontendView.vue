@@ -184,7 +184,7 @@ onUnmounted(() => {
               </template>
             </template>
           </SitePopover>
-          <a href="/files/kozyukov_alexandr_vyacheslavovich_resume.pdf" download class="header-contact">
+          <a href="/files/resume-frontend.pdf" download class="header-contact">
             Скачать
             <IconGlyph name="download" :size="15" />
           </a>
@@ -202,7 +202,7 @@ onUnmounted(() => {
           }}
           <IconGlyph name="arrow" :size="18" />
         </a>
-        <a href="/files/kozyukov_alexandr_vyacheslavovich_resume.pdf" download class="mobile-resume-link">
+        <a href="/files/resume-frontend.pdf" download class="mobile-resume-link">
           Скачать резюме
           <IconGlyph name="download" :size="18" />
         </a>
@@ -242,7 +242,7 @@ onUnmounted(() => {
                 Опыт работы
                 <IconGlyph name="arrow" :size="18" />
               </a>
-              <a href="/files/kozyukov_alexandr_vyacheslavovich_resume.pdf" download class="button button-secondary">
+              <a href="/files/resume-frontend.pdf" download class="button button-secondary">
                 <IconGlyph name="download" :size="17" />
                 Скачать резюме
               </a>
@@ -413,7 +413,7 @@ onUnmounted(() => {
                 </span>
                 <span>{{ resume.workPreference }}</span>
               </div>
-              <a href="/files/kozyukov_alexandr_vyacheslavovich_resume.pdf" download class="text-link contact-resume">
+              <a href="/files/resume-frontend.pdf" download class="text-link contact-resume">
                 Скачать резюме
                 <IconGlyph name="download" :size="16" />
               </a>
@@ -433,7 +433,7 @@ onUnmounted(() => {
                 <a v-if="phoneHref" :href="phoneHref" class="contact-method">
                   <IconGlyph name="phone" :size="23" />
                   <span><small>Телефон{{ resume.phone.preferred ? ' · Предпочитаемый способ связи' : ''
-                  }}</small><strong>{{
+                      }}</small><strong>{{
                         resume.phone.label }}</strong></span>
                   <IconGlyph name="arrow" :size="19" class="contact-method-arrow" />
                 </a>
